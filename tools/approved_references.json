@@ -1,0 +1,115 @@
+{
+  "source_generation": 29,
+  "source_content_sha256": "e7e05b5e346a58ed39ef948e1d1143aedcb1da34f46012d69f890122cc9a2c7d",
+  "fields": {
+    "meta/source_url": {
+      "field_sha256": "71f1f548650a570224116866456bf400e09df53880aa6a9d04681e3602faf700",
+      "references": [
+        "71f1f548650a570224116866456bf400e09df53880aa6a9d04681e3602faf700"
+      ]
+    },
+    "sections/3/note_ar": {
+      "field_sha256": "6ec1f4f4500ed1582e57122b5b306e68dcc8062f69f66680e1018da58042aed9",
+      "references": [
+        "6fb3ac834048a07a1f3fa102334dfee538d798d713522ef32d4d892a9e1d8469"
+      ]
+    },
+    "sections/4/note_ar": {
+      "field_sha256": "c7ab9f01db8f045e917cebb74c5bed25f8ba463b2025d115da55dff739d10f0d",
+      "references": [
+        "6ec210dc1dd247b403e5012a55d4c5babf697a209a508bfc2f37df6f22dfddac"
+      ]
+    },
+    "history/22/detail": {
+      "field_sha256": "747a82eccb2abaf8a57c200668d30901690a6410e87ffe39ad7f0e807f58eb62",
+      "references": [],
+      "known_text_identifiers": [
+        "212b74a51844e5cb39d14708b4eed3938ade8ef5d12243affbd130e41902d2aa"
+      ]
+    },
+    "history/24/detail": {
+      "field_sha256": "3a22909303db05c8ce3d2cccac2b6d7be00f2945d8533212f8f676e99178aa82",
+      "references": [
+        "6ec210dc1dd247b403e5012a55d4c5babf697a209a508bfc2f37df6f22dfddac",
+        "6fb3ac834048a07a1f3fa102334dfee538d798d713522ef32d4d892a9e1d8469"
+      ]
+    },
+    "items/N96/detail": {
+      "field_sha256": "8af94b49a93686f55a510ca86926ba7c81e698b718a3cd95307e828b241fd6c5",
+      "references": [],
+      "known_text_identifiers": [
+        "212b74a51844e5cb39d14708b4eed3938ade8ef5d12243affbd130e41902d2aa"
+      ]
+    },
+    "items/pub-caption/text": {
+      "field_sha256": "0b57ae0327893ceb2481fc82742fadcd31f864cf224362b36ca9e6677c456da6",
+      "references": [],
+      "published_shop_phone": true
+    },
+    "items/constants-literal/text": {
+      "field_sha256": "fcfaa65f07b0b75dd4e229009d1aef9e7d3fac4ca5ee3ff97e80804ec69934b1",
+      "references": [],
+      "published_shop_phone": true
+    },
+    "items/ref-shop/detail": {
+      "field_sha256": "bcc96a3e9379940bc1ff15a0434c1003832e83a052ed693e58a929bf983d10a5",
+      "references": [
+        "fd257769fb39e5aeef8670e1d525b560de8607bee6844e25c4c3cd2476913fdd"
+      ]
+    },
+    "items/ref-identity/text": {
+      "field_sha256": "0ded30fc4597ca3381858d8ece5af21af4dcc3552104f00e93a60ec1319fefe4",
+      "references": [
+        "f30a9ab6ba095f90e3d79d6b70e4e1a23e44c7b0b3f6a8243c0fca37cb1deb3e"
+      ]
+    },
+    "items/ref-stylekit/detail": {
+      "field_sha256": "a12ccb4054e28f356cc18cf1e2c20b0a16f7570d12089262fd00ec7e62d7e330",
+      "references": [
+        "07b5a3e34e98f0e4eb76c8d5341da07d0d7952ed0e7f7999be7c6d9694039d62"
+      ]
+    },
+    "items/ref-inventory/text": {
+      "field_sha256": "a738e53b850ec7f707c2e4bea16c0d3cd11b09045bbe16be2a292b5c1746d9ec",
+      "references": [
+        "73aa24e79ef45263453202e72de807740a141939b9fc4edc81b5593470d1efb5"
+      ]
+    },
+    "items/ref-missing-font/detail": {
+      "field_sha256": "35996b621b86d673b3f6bf6f473a0fcc6dbc1e317496bf86484997b24269e272",
+      "references": [
+        "ca6ea952e2243caad9a0165e75837ab099304ffa98bfdef014eba0972087d855"
+      ]
+    },
+    "items/ref-missing-audio/detail": {
+      "field_sha256": "5b65cba645a42af17986686cec1ea699fbc6530dc3a6f6a6fe2d4fdaf96ae134",
+      "references": [
+        "4a4568a98f777bfcb46a3a2b32df6f9513827dea140c68d55a217ad746cc8b27"
+      ]
+    },
+    "items/ref-missing-srt/detail": {
+      "field_sha256": "154a89b4c0c5260a117064fd79a65dbb79cddc9b397f0613c729fa7ee28ce2e7",
+      "references": [
+        "155a8532cec2e3c686296cf7ceff80739c85702f3b2baf4faa82ddd17ae2038d"
+      ]
+    },
+    "items/ref-missing-chars/detail": {
+      "field_sha256": "9648882c6ee3161bf8e44248811c4954e26b3709662b34147655266990ad8932",
+      "references": [
+        "21000dd88d80c6c802a658b728ca5a9a986fd9bca29af7f8722f0a671fa08c22"
+      ]
+    },
+    "items/ref-missing-endcard/detail": {
+      "field_sha256": "83e1e33ee5dbca5f646f6f6097d9cc2e5027ebdf5b48c04f6bbd2ff612d3d022",
+      "references": [
+        "ba2324b2bf94b72629f8ac073e900d8e901e8429385be6cdb2ed3b3889a321e0"
+      ]
+    },
+    "items/ref-missing-logo/detail": {
+      "field_sha256": "514f9f74f3d793cab8ddf0b7b820b70454e91346c2eff7ab773aeafc11782cdf",
+      "references": [
+        "e87312013018b771b406b28c6731e79a20cefa97f67eb2806d97ffe76007094e"
+      ]
+    }
+  }
+}

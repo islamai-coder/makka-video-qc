@@ -141,8 +141,8 @@ python3 tools/sync.py --from page-export.json   # page export → data → rebui
 python3 tools/sync.py --check --from page-export.json   # exit 2 when the repo is behind
 ```
 
-The page is private, so a sync needs an export of it (the platform's own file reader produces one) or
-`INSTINCT_FILES_TOKEN` with `--api --file-id ubjqwt45icd5`. `data/checklist.json` → `meta` carries
+The page is private, so syncing requires an authorized export of it. Use an export named
+`page-export.json` from the owner. `data/checklist.json` → `meta` carries
 `generation`, `generated_at`, `source_url` and `content_sha256`, so drift is visible at a glance. A
 sync keeps the authored parts (stage notes, gate tools, glossary, constants) and re-reads every item
 from the page.

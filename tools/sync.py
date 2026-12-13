@@ -15,12 +15,6 @@ docs, the YAML mirror and the glossary follow the page.
     # is the repo behind the page?
     python3 tools/sync.py --check --from page-export.json     # exit 0 = in sync, 2 = behind
 
-    # fetch it yourself over the Files API (needs INSTINCT_FILES_TOKEN)
-    INSTINCT_FILES_TOKEN=... python3 tools/sync.py --api --file-id ubjqwt45icd5
-
-    # after editing data/checklist.json by hand: recompute the drift hash only
-    python3 tools/sync.py --resign
-
 Exit codes: 0 ok, 1 error, 2 out of date (--check).
 """
 
@@ -30,12 +24,13 @@ import json
 import os
 import re
 import sys
-import urllib.request
+
+import qc
+from publish_guard import PublishHold, export_shape, scan_outputs
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'checklist.json')
 SOURCE_URL = 'https://files.instinct.com/ubjqwt45icd5'
-API_BASE = os.environ.get('INSTINCT_API_BASE', 'https://api.instinct.com/-/api')
 
 # The page's structure: collection id -> (stage, Arabic section name, English slug, Arabic label)
 SECTIONS = [
@@ -81,16 +76,7 @@ TITLE_RE = re.compile(r'^([^·]+?) · (P[012]) · (.*)$')
 FLAG_RE = re.compile(r'^(N\d+) · FLAG · (.*)$')
 
 
-def read_source(path=None, file_id=None, api=False):
-    if api:
-        token = os.environ.get('INSTINCT_FILES_TOKEN')
-        if not token:
-            raise SystemExit('--api needs INSTINCT_FILES_TOKEN in the environment')
-        url = '%s/files/%s' % (API_BASE.rstrip('/'), file_id)
-        req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token,
-                                                   'Accept': 'application/json'})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.load(r)
+def read_source(path):
     if path in (None, '-'):
         return json.load(sys.stdin)
     with open(path, encoding='utf-8') as f:
@@ -126,19 +112,19 @@ def extract(payload):
             item = {'seq': seq, 'key': node_id, 'id': None, 'section': coll, 'stage': stage,
                     'priority': None, 'result_kind': 'PASS/FAIL', 'gate': None,
                     'gate_position': None, 'automated': False, 'text': title, 'detail': detail}
-            m = TITLE_RE.match(title)
+            m = TITLE_RE.fullmatch(title)
             if m:
                 item['id'] = m.group(1).strip()
                 item['priority'] = m.group(2)
-                item['text'] = m.group(3).strip()
+                item['text'] = m.group(3)
             else:
-                m = FLAG_RE.match(title)
+                m = FLAG_RE.fullmatch(title)
                 if m:
                     item['id'] = m.group(1)
                     item['result_kind'] = 'FLAG'
-                    item['text'] = m.group(2).strip()
+                    item['text'] = m.group(2)
                 elif coll != 'refs':
-                    raise SystemExit('cannot read the title of %s/%s: %r' % (coll, node_id, title[:60]))
+                    raise SystemExit('cannot read the title of %s/%s: %r' % (coll, node_id, 'unrecognized format'))
             if item['id'] in gate_of:
                 item['gate'], item['gate_position'] = gate_of[item['id']]
                 item['automated'] = True
@@ -233,61 +219,85 @@ def merge_authored(old, generation, access, items):
 def main(argv=None):
     p = argparse.ArgumentParser(description='Sync the repo with the live checklist page')
     p.add_argument('--from', dest='source', help='page export JSON (path, or - for stdin)')
-    p.add_argument('--api', action='store_true', help='fetch from the Files API using INSTINCT_FILES_TOKEN')
-    p.add_argument('--file-id', help='File id for --api, e.g. ubjqwt45icd5')
-    p.add_argument('--check', action='store_true', help='exit 2 when the repo is behind the page')
-    p.add_argument('--resign', action='store_true', help='only recompute meta.content_sha256')
-    p.add_argument('--no-build', action='store_true', help='do not rebuild docs after syncing')
+    p.add_argument('--check', action='store_true', help='exit 2 for safe drift, 1 for a publish hold')
     p.add_argument('--json', action='store_true')
     args = p.parse_args(argv)
 
-    old = json.load(open(DATA, encoding='utf-8'))
+    def hold(reason, findings=()):
+        if args.json:
+            print(json.dumps({'ok': False, 'status': 'publish_hold', 'reason': reason,
+                              'findings': [dict(path=p, category=k, count=n)
+                                           for p, k, n in findings]}, ensure_ascii=False))
+        else:
+            print('PUBLISH HOLD: ' + reason, file=sys.stderr)
+            for path, category, count in findings:
+                print('  %s: %s (%d)' % (path, category, count), file=sys.stderr)
+        return 1
 
-    if args.resign:
-        old['meta']['content_sha256'] = content_hash(old['meta']['generation'], old['items'])
-        json.dump(old, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-        open(DATA, 'a', encoding='utf-8').write('\n')
-        print('content_sha256 = %s' % old['meta']['content_sha256'])
-        return 0
+    if not args.source:
+        p.error('give --from <export.json> or --from -')
 
-    if not args.api and not args.source:
-        p.error('give --from <export.json> or --api --file-id <id>')
+    try:
+        old = qc.load()
+        payload = read_source(args.source)
+        export_shape(payload, [section[0] for section in SECTIONS])
+        if payload['url'] != SOURCE_URL:
+            return hold('The export does not match the configured source.')
+        generation, access, items = extract(payload)
+        if generation < old['meta']['generation']:
+            return hold('The export is older than the repository snapshot.')
+        data = merge_authored(old, generation, access, items)
+        schema_errors = qc.schema_validate(data, qc.load_json(qc.SCHEMA))
+        if schema_errors:
+            return hold('The candidate does not match the checklist schema (%d errors).' % len(schema_errors))
+        errors, warnings = qc.validate(data)
+        if errors or warnings:
+            return hold('The candidate failed checklist validation (%d errors, %d warnings).'
+                        % (len(errors), len(warnings)))
+        rendered = qc.render_docs(data)
+        findings, approved_references = scan_outputs(data, rendered)
+        if findings:
+            return hold('Unapproved material in the candidate. No files were changed.', findings)
+    except PublishHold as e:
+        return hold(str(e))
+    except (Exception, SystemExit):
+        return hold('Could not read, project, or render a valid checklist export.')
 
-    payload = read_source(args.source, args.file_id, args.api)
-    generation, access, items = extract(payload)
-    new_hash = content_hash(generation, items)
-    same = (generation == old['meta']['generation'] and new_hash == old['meta']['content_sha256'])
+    new_hash = data['meta']['content_sha256']
+    same = data == old
 
     if args.check:
         behind = not same
         if args.json:
             print(json.dumps({'in_sync': not behind, 'page_generation': generation,
                               'repo_generation': old['meta']['generation'],
-                              'page_hash': new_hash, 'repo_hash': old['meta']['content_sha256']},
+                              'page_hash': new_hash, 'repo_hash': old['meta']['content_sha256'],
+                              'approved_reference_spellings': approved_references, 'findings': []},
                              ensure_ascii=False, indent=2))
         else:
             print('repo generation %s / page generation %s' % (old['meta']['generation'], generation))
+            print('Publish guard passed: %d approved reference spellings, 0 findings.' % approved_references)
             print('in sync' if not behind else 'BEHIND: the page changed, run the sync')
         return 2 if behind else 0
 
-    data = merge_authored(old, generation, access, items)
-    json.dump(data, open(DATA, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
-    open(DATA, 'a', encoding='utf-8').write('\n')
+    from pathlib import Path
+    outputs = rendered.copy()
+    outputs['data/checklist.json'] = json.dumps(data, ensure_ascii=False, indent=2) + '\n'
+    for rel, text in outputs.items():
+        path = Path(ROOT, rel)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open('w', encoding='utf-8', newline='\n') as stream:
+            stream.write(text)
 
     if args.json:
         print(json.dumps({'synced': True, 'generation': generation, 'items': len(items),
-                          'content_sha256': new_hash, 'changed': not same}, ensure_ascii=False, indent=2))
+                          'content_sha256': new_hash, 'changed': not same,
+                          'approved_reference_spellings': approved_references, 'findings': []}, ensure_ascii=False, indent=2))
     else:
         print('synced: generation %s, %d items, %d automated'
               % (generation, len(items), len([i for i in items if i['automated']])))
         print('content_sha256 = %s' % new_hash)
 
-    if not args.no_build:
-        sys.path.insert(0, os.path.join(ROOT, 'tools'))
-        import qc
-        code = qc.build()
-        if code:
-            return code
     return 0
 
 

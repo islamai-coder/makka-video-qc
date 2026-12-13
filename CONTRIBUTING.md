@@ -21,7 +21,7 @@ python3 tools/qc.py build --check               # الملفات المتولد�
 
 3. زوّد رقم في `VERSION` وسطر في `CHANGELOG.md`، واعمل تاج على النسخة.
 
-`page-export.json` هو تصدير الصفحة ببياناتها. الصفحة خاصة، فالتصدير بيجي من قارئ الملفات بتاع المنصة، أو من `python3 tools/sync.py --api --file-id ubjqwt45icd5` مع `INSTINCT_FILES_TOKEN` في البيئة.
+المزامنة بتحتاج تصدير الصفحة من صاحبها.
 
 ## المزامنة: العقد بالكامل
 
@@ -30,7 +30,6 @@ python3 tools/qc.py build --check               # الملفات المتولد�
 - `python3 tools/sync.py --check --from page-export.json` بيرجع ٠ لو متزامن، و٢ لو الريبو ورا الصفحة. ده الأمر اللي بيتشغّل في المراقبة.
 - المزامنة بتحافظ على الأجزاء المكتوبة: ملاحظات المراحل، وأدوات البوابات، والمصطلحات، والثوابت، وكيت الثوابت. وبتقرا كل بند من الصفحة من جديد.
 - نص البند وتفصيله بيتنقلوا حرفيًا. لو الصفحة شالت بند، بيتشال من الريبو، ورقمه ما بيتعادش استخدامه.
-- بعد أي تعديل بالإيد في `data/checklist.json`، شغّل `python3 tools/sync.py --resign` عشان هاش المحتوى يتحدث.
 
 ## إضافة بند جديد
 
@@ -59,3 +58,7 @@ python3 tools/qc.py build --check               # الملفات المتولد�
 ## الرخصة
 
 بالمساهمة، المحتوى بيفضل ملك مكة فون بموجب [LICENSE](LICENSE).
+
+## Public sync guard
+
+Exit 0 means in sync, 2 means validated drift, and 1 means a hold. A hold is not approval to publish. The guard reports categories, locations and counts, never matched values. Existing references are approved only in their original fields with the same text. Review new links and access permissions with the owner before changing the frozen approvals. Do not commit raw exports.

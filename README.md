@@ -1,7 +1,7 @@
 # معيار فيديوهات مكة فون من السكريبت للنشر
 
 **Makka Phone video QC standard** — ٢٢٩ بند في ١٧ قسم و٦ مراحل، لكل بند درجة (P0/P1/P2) وبوابة.
-الصفحة الحية هي المصدر: <https://files.instinct.com/ubjqwt45icd5> · الجيل **29** · ١٣ ديسمبر ٢٠٢٦ · إصدار الريبو **29.1.0**.
+الصفحة الحية هي المصدر: <https://files.instinct.com/ubjqwt45icd5> · الجيل **29** · ١٣ ديسمبر ٢٠٢٦ · إصدار الريبو **29.1.1**.
 
 | | |
 |---|---|
@@ -33,7 +33,7 @@ GLOSSARY.md                   كل مصطلح في القايمة مرة واح�
 CHANGELOG.md                  سجل النسخ: أول سطر آخر نسخة
 CONTRIBUTING.md               إزاي البند يتضاف وإزاي القايمة تتزامن
 LICENSE                       الترخيص
-VERSION                       29.1.0
+VERSION                       29.1.1
 schema/checklist.schema.json  مخطط بيانات data/checklist.json
 data/checklist.json           البيانات الكاملة: ٢٢٩ بند + المراحل + الأقسام + البوابات + المصطلحات + الثوابت
 data/checklist.yaml           نفس البيانات بصيغة YAML لأي أداة
@@ -160,10 +160,9 @@ P0 مفتوحة أو فاشلة: مفيش
 ```bash
 python3 tools/sync.py --check --from page-export.json   # 0 متزامن · 2 الريبو ورا الصفحة
 python3 tools/sync.py --from page-export.json           # مزامنة كاملة + إعادة بناء
-python3 tools/sync.py --resign                          # إعادة حساب هاش المحتوى بعد تعديل بالإيد
 ```
 
-الصفحة خاصة، فالتصدير بيجي من قارئ الملفات بتاع المنصة، أو من `--api --file-id ubjqwt45icd5` مع `INSTINCT_FILES_TOKEN` في البيئة. نص البند بالعربي بيتنقل حرفيًا في كل مزامنة، وما فيش نص بيتولد أو بيتغير.
+المزامنة بتحتاج تصدير الصفحة من صاحبها.
 
 ## إزاي تحدّث القايمة
 

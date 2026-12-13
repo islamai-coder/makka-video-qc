@@ -100,8 +100,8 @@ python3 tools/sync.py --from page-export.json           # يزامن ويعيد 
 python3 tools/qc.py build --check                       # الملفات المتولدة مش قديمة
 ```
 
-`page-export.json` هو تصدير الصفحة ببياناتها. الصفحة خاصة، فالتصدير بيجي من قارئ الملفات بتاع
-المنصة، أو من `--api --file-id ubjqwt45icd5` مع `INSTINCT_FILES_TOKEN` في البيئة.
+`page-export.json` هو تصدير الصفحة ببياناتها. اطلب التصدير من
+المالك قبل المزامنة.
 
 ## ٨. إعادة بناء كل الملفات المتولدة
 
