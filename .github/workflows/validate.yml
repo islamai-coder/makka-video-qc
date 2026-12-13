@@ -1,0 +1,45 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checklist:
+    name: data, generated files and CLI
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate data/checklist.json against schema/checklist.schema.json
+        run: python3 tools/qc.py validate
+
+      - name: Regenerate the docs and fail if anything drifts
+        run: |
+          python3 tools/qc.py build
+          git diff --exit-code -- data/checklist.yaml docs GLOSSARY.md examples
+
+      - name: Generated files are not stale
+        run: python3 tools/qc.py build --check
+
+      - name: CLI smoke test
+        run: |
+          python3 tools/qc.py stats
+          python3 tools/qc.py run-sheet --stage 5 --results examples/stage-5-export.results.example.json --json > /tmp/stage5.json
+          python3 - <<'PY'
+          import json
+          d = json.load(open('/tmp/stage5.json'))
+          assert d['count'] == 29, d['count']
+          assert d['generation'] == 29, d['generation']
+          print('run sheet json ok:', d['count'], 'items,', sum(1 for i in d['items'] if i['result']), 'results')
+          PY
+          python3 tools/qc.py check-item --id N44 --json > /tmp/item.json
+          python3 -c "import json;d=json.load(open('/tmp/item.json'));assert d['item']['id']=='N44'"

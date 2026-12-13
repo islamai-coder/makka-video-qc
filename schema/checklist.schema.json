@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/islamai-coder/makka-video-qc/blob/main/schema/checklist.schema.json",
+  "title": "Makka Phone video QC checklist",
+  "description": "Machine-readable shape of data/checklist.json. The Arabic item text and detail are the only text of an item: no translated duplicate exists. English appears only in field names and packaging documents. Validated by tools/qc.py validate.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "meta", "checklist", "stages", "sections", "gates", "glossary", "constants", "kit", "history", "items"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Version of this data shape."
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["generation", "generated_at", "source_url", "source_name", "source_access", "content_sha256", "sync"],
+      "properties": {
+        "generation": { "type": "integer", "minimum": 1, "description": "Generation of the live page this data came from." },
+        "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "source_url": { "type": "string", "pattern": "^https://" },
+        "source_name": { "type": "string", "minLength": 1 },
+        "source_access": { "type": "string", "enum": ["PRIVATE", "ANYONE_WITH_LINK", "PUBLIC", "UNKNOWN"] },
+        "content_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash over the page generation and every item, so drift from the live page is detectable at a glance." },
+        "sync": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["contract", "command", "check_command"],
+          "properties": {
+            "contract": { "type": "string", "minLength": 1 },
+            "command": { "type": "string", "minLength": 1 },
+            "check_command": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "checklist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title_ar", "title_en", "language", "generation", "generated_at", "item_count", "section_count", "stage_count", "automated_item_count", "priority_counts", "priorities", "result_kinds", "license"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title_ar": { "type": "string", "minLength": 1 },
+        "title_en": { "type": "string", "minLength": 1, "description": "English label for the checklist itself, packaging only." },
+        "language": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["authoritative", "note"],
+          "properties": {
+            "authoritative": { "type": "string", "const": "ar" },
+            "note": { "type": "string", "minLength": 1 }
+          }
+        },
+        "generation": { "type": "integer", "minimum": 1 },
+        "generated_at": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "item_count": { "type": "integer", "minimum": 1 },
+        "section_count": { "type": "integer", "minimum": 1 },
+        "stage_count": { "type": "integer", "minimum": 1 },
+        "automated_item_count": { "type": "integer", "minimum": 0 },
+        "priority_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["P0", "P1", "P2"],
+          "properties": {
+            "P0": { "type": "integer", "minimum": 0 },
+            "P1": { "type": "integer", "minimum": 0 },
+            "P2": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "priorities": { "type": "object", "additionalProperties": { "type": "string" } },
+        "result_kinds": { "type": "object", "additionalProperties": { "type": "string" } },
+        "license": { "type": "string", "minLength": 1 }
+      }
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "name_ar", "name_en", "slug", "doc", "label_ar", "intro_ar", "note_ar", "what_ar", "gate_ar", "closes_when_ar", "example_ar", "item_count", "sections"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "name_ar": { "type": "string", "minLength": 1 },
+          "name_en": { "type": "string", "minLength": 1, "description": "Short English stage label for filenames and CLI output." },
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "doc": { "type": "string", "pattern": "^stage-[0-9]+-[a-z0-9-]+$" },
+          "label_ar": { "type": "string", "minLength": 1 },
+          "intro_ar": { "type": "string", "minLength": 1 },
+          "note_ar": { "type": "string" },
+          "what_ar": { "type": "string", "minLength": 1, "description": "What the stage is, in one line." },
+          "gate_ar": { "type": "string", "minLength": 1, "description": "The stage gate." },
+          "closes_when_ar": { "type": "string", "minLength": 1, "description": "What must be true for the stage to close." },
+          "example_ar": { "type": "string", "minLength": 1, "description": "A worked example of the stage closing. Illustrative, not an item." },
+          "item_count": { "type": "integer", "minimum": 0 },
+          "sections": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]+$" } }
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "stage", "name_ar", "name_en", "slug", "label_ar", "note_ar", "item_count"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "stage": { "type": ["integer", "null"] },
+          "name_ar": { "type": "string", "minLength": 1 },
+          "name_en": { "type": "string", "minLength": 1 },
+          "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "label_ar": { "type": "string", "minLength": 1 },
+          "note_ar": { "type": "string" },
+          "item_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "gates": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clip", "export"],
+      "properties": {
+        "clip": { "$ref": "#/$defs/gate" },
+        "export": { "$ref": "#/$defs/gate" }
+      }
+    },
+    "glossary": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["term_ar", "term_en", "definition_ar", "definition_en"],
+        "properties": {
+          "term_ar": { "type": "string", "minLength": 1 },
+          "term_en": { "type": "string", "minLength": 1 },
+          "definition_ar": { "type": "string", "minLength": 1 },
+          "definition_en": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "constants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "value"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "value": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "kit": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["n", "name", "detail"],
+        "properties": {
+          "n": { "type": "integer", "minimum": 1 },
+          "name": { "type": "string", "minLength": 1 },
+          "detail": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["label_ar", "label_en", "when_ar", "when_en", "items"],
+      "properties": {
+        "label_ar": { "type": "string", "minLength": 1 },
+        "label_en": { "type": "string", "minLength": 1 },
+        "when_ar": { "type": "string", "minLength": 1 },
+        "when_en": { "type": "string", "minLength": 1 },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["position", "id", "label_ar", "tool"],
+            "properties": {
+              "position": { "type": "integer", "minimum": 1 },
+              "id": { "type": "string", "pattern": "^[A-Za-z0-9]+$" },
+              "label_ar": { "type": "string", "minLength": 1, "description": "Short Arabic gate label for the item." },
+              "tool": { "type": "string", "minLength": 1, "description": "The command or tool that measures this check, as packaging. What the check measures and its limit are the item's own text and detail." }
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seq", "key", "id", "section", "stage", "priority", "result_kind", "gate", "gate_position", "automated", "text", "detail"],
+      "properties": {
+        "seq": { "type": "integer", "minimum": 1 },
+        "key": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+        "id": { "type": ["string", "null"] },
+        "section": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "stage": { "type": ["integer", "null"] },
+        "priority": { "type": ["string", "null"], "enum": ["P0", "P1", "P2", null] },
+        "result_kind": { "type": "string", "enum": ["PASS/FAIL", "FLAG"] },
+        "gate": { "type": ["string", "null"], "enum": ["clip", "export", null] },
+        "gate_position": { "type": ["integer", "null"] },
+        "automated": { "type": "boolean" },
+        "text": { "type": "string", "minLength": 1, "description": "Arabic item text, verbatim from the live page. Authoritative and the only text of the item." },
+        "detail": { "type": "string", "minLength": 1, "description": "Arabic detail, verbatim from the live page. Authoritative and the only detail of the item." }
+      }
+    }
+  }
+}

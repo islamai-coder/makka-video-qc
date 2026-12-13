@@ -1,0 +1,31 @@
+# llms.txt — Makka Phone video QC checklist
+
+> The checklist is Arabic and its Arabic item text is the only wording. This file and AGENTS.md are
+> packaging, so a tool that does not read Arabic can still operate the checklist correctly.
+
+What this is: the Makka Phone video checklist — 229 items in 17 sections across 6 gated stages, with
+28 automated checks in a clip gate (17) and an export gate (11). Generated from the live page
+<https://files.instinct.com/ubjqwt45icd5>, generation 29 (2026-12-13). It is the checklist itself,
+with the page's order, sections and item numbers preserved.
+
+Read first: `AGENTS.md` — the complete operating manual (stages and gates, priorities, result
+vocabulary, how to record a result, what may never change, a worked example).
+
+Load the data:
+- `data/checklist.json` — items, stages, sections, gates, glossary, constants. Shape: `schema/checklist.schema.json`.
+- `data/checklist.yaml` — the same content as YAML.
+- `docs/stage-1-script.md` … `docs/stage-6-publish.md` — one document per stage, generated.
+- `docs/automated-gates.md` — the 28 automated checks with their tools.
+- `GLOSSARY.md` — every term once, in Arabic and English.
+
+Run it (Python 3.8+, no dependencies):
+- `python3 tools/qc.py validate` — schema and structural checks.
+- `python3 tools/qc.py run-sheet --stage N` — the stage's items in the checklist's order, one line each.
+- `python3 tools/qc.py check-item --id N44 [--result PASS|FAIL|SKIP|FLAG] [--note …] [--out results.jsonl]`
+- `python3 tools/qc.py run-sheet --stage N --results results.jsonl --json` — machine-readable results.
+- `python3 tools/qc.py build --check` — the generated files are not stale.
+- `python3 tools/sync.py --check --from page-export.json` — the repo is not behind the live page.
+
+Rules that matter: no stage starts before the previous gate passes; P0 blocks publishing; a check
+that did not run is «مش مفحوص» (SKIP) with a reason and never counts as PASS; item text, numbers and
+order are never edited, translated or reordered. Source of truth: the live page.
