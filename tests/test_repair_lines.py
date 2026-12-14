@@ -33,6 +33,11 @@ class RepairLineTests(unittest.TestCase):
                     self.assertTrue(it.get('fix_ar'))
                     self.assertTrue(it.get('check_ar'))
 
+    def test_the_two_lines_always_come_together(self):
+        for it in qc.load()['items']:
+            with self.subTest(item=it['id']):
+                self.assertEqual(bool(it.get('fix_ar')), bool(it.get('check_ar')))
+
 
 if __name__ == '__main__':
     unittest.main()
