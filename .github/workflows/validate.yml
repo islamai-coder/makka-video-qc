@@ -40,9 +40,10 @@ jobs:
           python3 - <<'PY'
           import json
           d = json.load(open('/tmp/stage5.json'))
+          meta = json.load(open('data/checklist.json'))['meta']
           assert d['count'] == 29, d['count']
-          assert d['generation'] == 29, d['generation']
-          print('run sheet json ok:', d['count'], 'items,', sum(1 for i in d['items'] if i['result']), 'results')
+          assert d['generation'] == meta['generation'], (d['generation'], meta['generation'])
+          print('run sheet json ok:', d['count'], 'items, generation', d['generation'], ',', sum(1 for i in d['items'] if i['result']), 'results')
           PY
           python3 tools/qc.py check-item --id N44 --json > /tmp/item.json
           python3 -c "import json;d=json.load(open('/tmp/item.json'));assert d['item']['id']=='N44'"
