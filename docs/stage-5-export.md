@@ -1,10 +1,10 @@
 <!-- Generated from data/checklist.json by tools/qc.py build. Do not edit by hand. -->
-<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 29 · 2026-12-13 -->
+<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 30 · 2026-12-13 -->
 
 
 # المرحلة ٥ من ٦ — التصدير
 
-**29 بند · 15 آلي · جيل 29.** [← الفهرس](../README.md) · [البوابات الآلية](automated-gates.md)
+**29 بند · 15 آلي · جيل 30.** [← الفهرس](../README.md) · [البوابات الآلية](automated-gates.md)
 
 ## إيه المرحلة دي
 

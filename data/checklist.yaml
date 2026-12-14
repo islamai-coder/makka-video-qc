@@ -1,15 +1,15 @@
 # Makka Phone video QC checklist — machine-readable mirror of data/checklist.json
 # Generated file. Do not edit by hand: change the live page, sync, then rebuild.
-# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 29, 2026-12-13)
+# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 30, 2026-12-13)
 
 schema_version: "1.1.0"
 meta:
-  generation: 29
+  generation: 30
   generated_at: "2026-12-13"
   source_url: "https://files.instinct.com/ubjqwt45icd5"
   source_name: "Makka Phone video checklist (live page)"
   source_access: "PRIVATE"
-  content_sha256: "e7e05b5e346a58ed39ef948e1d1143aedcb1da34f46012d69f890122cc9a2c7d"
+  content_sha256: "9cffe057baab508b63ad57332391ae86cad2c23f6cbaad6e6cb4d506dc8ff943"
   sync:
     contract: "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim."
     command: "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build"
@@ -18,7 +18,7 @@ checklist:
   id: "makka-video-qc"
   title_ar: "معيار فيديوهات مكة فون من السكريبت للنشر"
   title_en: "Makka Phone video QC standard"
-  generation: 29
+  generation: 30
   generated_at: "2026-12-13"
   item_count: 229
   section_count: 17
@@ -2076,7 +2076,7 @@ items:
     gate_position: 7
     automated: true
     text: "صفر كلمات ممنوعة"
-    detail: "grep على الـASS والكابشن وتفريغ N3: أسرع، أرخص، أحسن، الأفضل، الوحيد، مضمون، فوري، فواتير، كهرباء، غاز. الحد صفر. بيمسك أي ادعاء إسلام ما اعتمدوش."
+    detail: "grep على الـASS والكابشن وتفريغ N3: أسرع، أرخص، أحسن، الأفضل، الوحيد، مضمون، فوري، فواتير. الحد صفر. بيمسك أي ادعاء إسلام ما اعتمدوش. «كهرباء» و«غاز» اتشالوا من القايمة يوم ١٣ ديسمبر ٢٠٢٦: إسلام أكد شحن كارت الكهربا والغاز يوم ٥ ديسمبر، والاتنين نقاط إثبات في البريف المعتمد، فذكرهم مسموح — والممنوع هو الادعاء اللي مش مؤكد، مش اسم الخدمة."
   - seq: 126
     key: "voice-clipping"
     id: "N11"
