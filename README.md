@@ -52,6 +52,8 @@ examples/run-sheet-stage-5-export.example.md   ورقة شغل مليانة لل
 examples/stage-5-export.results.example.json   ملف النتايج اللي بتتولد منه
 tools/qc.py                   فحص البيانات، وورقة شغل، وتسجيل نتيجة بند، وتوليد الوثائق
 tools/sync.py                 مزامنة الريبو مع الصفحة الحية
+tools/changelog.py            سجل تغييرات مربوط بالهاش: كل تعديل بيتسجل، والفحص بيكشف التحريف
+data/changelog.jsonl          السجل نفسه: مدخل واحد لكل تعديل، مربوط بهاش اللي قبله
 .github/workflows/validate.yml  بيتحقق ويعيد التوليد على كل push
 ```
 
@@ -170,7 +172,7 @@ python3 tools/sync.py --from page-export.json           # مزامنة كامل�
 1. التعديل بيحصل على الصفحة الحية الأول: <https://files.instinct.com/ubjqwt45icd5>.
 2. البند الجديد بياخد رقم `N` جديد، والرقم القديم ما بيتعادش استخدامه أبداً.
 3. `python3 tools/sync.py --from page-export.json` بيجيب التعديل ويعيد بناء كل حاجة.
-4. `python3 tools/qc.py validate` و`python3 tools/qc.py build --check`.
+4. `python3 tools/qc.py validate` و`python3 tools/qc.py build --check` و`python3 tools/changelog.py append --note "…"`.
 5. رقم جديد في `VERSION` وسطر في `CHANGELOG.md` وتاج عليه.
 
 قواعد إضافة البند: العيب اللي يتكرر ٣ مرات يتحول P0 يمنع النشر؛ اللي حصل مرة واحدة أو دليله ضعيف يتعلّم ⚠ ودرجته P2؛ والبند اللي بيتولد في الكتابة مكانه قسم السكريبت مش قسم التصدير. التفاصيل في [CONTRIBUTING.md](CONTRIBUTING.md).
