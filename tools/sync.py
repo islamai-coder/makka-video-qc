@@ -139,13 +139,20 @@ def content_hash(generation, items):
         h.update('\x1f'.join([it['key'], it['id'] or '', it['section'], str(it['stage']),
                               it['priority'] or '', it['result_kind'], it['gate'] or '',
                               str(it['gate_position'] or ''), '1' if it['automated'] else '0',
-                              it['text'], it['detail']]).encode())
+                              it['text'], it['detail'], it.get('fix_ar', ''),
+                              it.get('check_ar', '')]).encode())
     return h.hexdigest()
 
 
 def merge_authored(old, generation, access, items):
     """Keep everything that is not the page's own content: stage notes, tools, glossary, constants."""
     by_key = {i['key']: i for i in old.get('items', [])}
+    # The repair lines are authored in this repository, not on the page, so a
+    # sync carries them over by key or they would be wiped on the next run.
+    for it in items:
+        for key in ('fix_ar', 'check_ar'):
+            if by_key.get(it['key'], {}).get(key):
+                it[key] = by_key[it['key']][key]
     old_stages = {s['n']: s for s in old.get('stages', [])}
     old_sections = {s['id']: s for s in old.get('sections', [])}
     old_tools = {}

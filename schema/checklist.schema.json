@@ -216,7 +216,9 @@
         "gate_position": { "type": ["integer", "null"] },
         "automated": { "type": "boolean" },
         "text": { "type": "string", "minLength": 1, "description": "Arabic item text, verbatim from the live page. Authoritative and the only text of the item." },
-        "detail": { "type": "string", "minLength": 1, "description": "Arabic detail, verbatim from the live page. Authoritative and the only detail of the item." }
+        "detail": { "type": "string", "minLength": 1, "description": "Arabic detail, verbatim from the live page. Authoritative and the only detail of the item." },
+        "fix_ar": { "type": "string", "minLength": 1, "description": "Arabic repair step for this item when it fails. Authored in this repository, not on the page." },
+        "check_ar": { "type": "string", "minLength": 1, "description": "Arabic way to confirm the repair worked. Authored in this repository, not on the page." }
       }
     }
   }

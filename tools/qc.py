@@ -245,6 +245,9 @@ def validate(data):
             errors.append('item %r is automated but not PASS/FAIL' % it['key'])
         if it['text'] != it['text'].strip() or it['detail'] != it['detail'].strip():
             errors.append('item %r has leading or trailing whitespace; text must stay verbatim' % it['key'])
+        for key in ('fix_ar', 'check_ar'):
+            if key in it and it[key] != it[key].strip():
+                errors.append('item %r has leading or trailing whitespace in %s' % (it['key'], key))
 
     if seen_seq != list(range(1, len(items) + 1)):
         errors.append('item seq must run 1..%d in order' % len(items))
@@ -301,7 +304,8 @@ def content_hash(data):
         h.update('\x1f'.join([it['key'], it['id'] or '', it['section'], str(it['stage']),
                               it['priority'] or '', it['result_kind'], it['gate'] or '',
                               str(it['gate_position'] or ''), '1' if it['automated'] else '0',
-                              it['text'], it['detail']]).encode())
+                              it['text'], it['detail'], it.get('fix_ar', ''),
+                              it.get('check_ar', '')]).encode())
     return h.hexdigest()
 
 
@@ -446,7 +450,8 @@ def check_item(data, ident, result=None, note=None, out_path=None, as_json=False
     if as_json:
         payload = {'item': it, 'section': section['name_ar'], 'section_en': section['name_en'],
                    'stage': it['stage'], 'gate': it['gate'], 'gate_label': gate['label_ar'] if gate else None,
-                   'tool': tool, 'allowed_results': list(RESULTS), 'record': record}
+                   'tool': tool, 'fix_ar': it.get('fix_ar'), 'check_ar': it.get('check_ar'),
+                   'allowed_results': list(RESULTS), 'record': record}
         return json.dumps(payload, ensure_ascii=False, indent=2), None
 
     lines = ['%s · %s' % (it['id'] or it['key'], it['priority'] or 'FLAG'),
@@ -454,10 +459,13 @@ def check_item(data, ident, result=None, note=None, out_path=None, as_json=False
              it['text'],
              '',
              it['detail'],
-             '',
-             'القسم: %s · المرحلة: %s' % (section['name_ar'], it['stage'] if it['stage'] else '—'),
-             'البوابة: %s · الموضع: %s' % (gate['label_ar'] if gate else 'مش آلي',
-                                           it['gate_position'] if it['gate_position'] else '—')]
+             '']
+    for key, label in (('fix_ar', 'الإصلاح'), ('check_ar', 'التأكد')):
+        if it.get(key):
+            lines += ['%s: %s' % (label, it[key]), '']
+    lines += ['القسم: %s · المرحلة: %s' % (section['name_ar'], it['stage'] if it['stage'] else '—'),
+              'البوابة: %s · الموضع: %s' % (gate['label_ar'] if gate else 'مش آلي',
+                                            it['gate_position'] if it['gate_position'] else '—')]
     if tool:
         lines.append('الأداة: %s' % tool)
     lines.append('النتائج المسموحة: %s' % ', '.join(RESULTS))
@@ -531,7 +539,11 @@ def item_md(it, gate_tool=None):
         meta.append('الأداة: `%s`' % gate_tool)
     if it['result_kind'] == 'FLAG':
         meta.append('علامة مراجعة بشرية، مش FAIL آلي')
-    return '\n'.join([head, '', '*' + ' · '.join(meta) + '*', '', it['detail'], ''])
+    lines = [head, '', '*' + ' · '.join(meta) + '*', '', it['detail'], '']
+    for key, label in (('fix_ar', 'الإصلاح'), ('check_ar', 'التأكد')):
+        if it.get(key):
+            lines += ['**%s:** %s' % (label, it[key]), '']
+    return '\n'.join(lines)
 
 
 def tools_by_id(data):
@@ -619,6 +631,9 @@ def render_docs(data):
                     '*بوابة %s · موضع %d · %s*' % ('الكليب' if name == 'clip' else 'التصدير',
                                                    e['position'], it['priority'] or 'FLAG'), '',
                     '**الأداة:** `%s`' % e['tool'], '', it['detail'], '']
+            for key, label in (('fix_ar', 'الإصلاح'), ('check_ar', 'التأكد')):
+                if it.get(key):
+                    out += ['**%s:** %s' % (label, it[key]), '']
         out.append('---')
         out.append('')
     files['docs/automated-gates.md'] = '\n'.join(out)
