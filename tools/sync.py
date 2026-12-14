@@ -108,10 +108,21 @@ def extract(payload):
             props = node.get('props', {})
             title = props.get('title', '')
             detail = props.get('detail', '')
+            fix_ar, check_ar = props.get('fix_ar'), props.get('check_ar')
+            if fix_ar and check_ar:
+                # The page shows the repair lines inside the item's detail so the row
+                # keeps its check circle; the repository keeps them as their own fields.
+                block = 'الإصلاح: %s\nالتأكد: %s' % (fix_ar, check_ar)
+                if not detail.endswith('\n\n' + block):
+                    raise SystemExit('the repair block of %s does not match its fix_ar/check_ar' % node_id)
+                detail = detail[:-len(block) - 2]
             seq += 1
             item = {'seq': seq, 'key': node_id, 'id': None, 'section': coll, 'stage': stage,
                     'priority': None, 'result_kind': 'PASS/FAIL', 'gate': None,
                     'gate_position': None, 'automated': False, 'text': title, 'detail': detail}
+            if fix_ar and check_ar:
+                item['fix_ar'] = fix_ar
+                item['check_ar'] = check_ar
             m = TITLE_RE.fullmatch(title)
             if m:
                 item['id'] = m.group(1).strip()

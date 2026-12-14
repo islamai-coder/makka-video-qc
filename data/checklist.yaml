@@ -1,15 +1,15 @@
 # Makka Phone video QC checklist — machine-readable mirror of data/checklist.json
 # Generated file. Do not edit by hand: change the live page, sync, then rebuild.
-# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 30, 2026-12-13)
+# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 31, 2026-12-13)
 
 schema_version: "1.1.0"
 meta:
-  generation: 30
+  generation: 31
   generated_at: "2026-12-13"
   source_url: "https://files.instinct.com/ubjqwt45icd5"
   source_name: "Makka Phone video checklist (live page)"
   source_access: "PRIVATE"
-  content_sha256: "4624c8f83e7ff4ce9a51af9aad68f8db9c155b17928da34e3e250baea68169d9"
+  content_sha256: "5585244abd62d9105bfb500628374d4909cf6e3a770b8835e3839dba6ae344b4"
   sync:
     contract: "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim."
     command: "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build"
@@ -18,7 +18,7 @@ checklist:
   id: "makka-video-qc"
   title_ar: "معيار فيديوهات مكة فون من السكريبت للنشر"
   title_en: "Makka Phone video QC standard"
-  generation: 30
+  generation: 31
   generated_at: "2026-12-13"
   item_count: 229
   section_count: 17

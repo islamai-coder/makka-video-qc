@@ -1,10 +1,10 @@
 <!-- Generated from data/checklist.json by tools/qc.py build. Do not edit by hand. -->
-<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 30 · 2026-12-13 -->
+<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 31 · 2026-12-13 -->
 
 
 # المرحلة ٢ من ٦ — التوليد والتصوير
 
-**72 بند · 4 آلي · جيل 30.** [← الفهرس](../README.md) · [البوابات الآلية](automated-gates.md)
+**72 بند · 4 آلي · جيل 31.** [← الفهرس](../README.md) · [البوابات الآلية](automated-gates.md)
 
 ## إيه المرحلة دي
 

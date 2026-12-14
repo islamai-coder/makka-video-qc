@@ -165,11 +165,14 @@ def export_shape(payload, collections):
         if node['type'] != wanted or not isinstance(children, list):
             raise PublishHold('unexpected node type or children in ' + where)
         if wanted == 'Item':
-            fields(node['props'], {'title', 'detail', 'done'}, set(), where + ' properties')
+            fields(node['props'], {'title', 'detail', 'done'}, {'fix_ar', 'check_ar'}, where + ' properties')
             if (not isinstance(node['props']['title'], str) or
                     not isinstance(node['props']['detail'], str) or
                     type(node['props']['done']) is not bool):
                 raise PublishHold('unexpected item property types in ' + where)
+            for key in ('fix_ar', 'check_ar'):
+                if key in node['props'] and not isinstance(node['props'][key], str):
+                    raise PublishHold('unexpected repair line type in ' + where)
         else:
             fields(node['props'], set(), set(), where + ' properties')
         if wanted == 'Collection':
