@@ -6,7 +6,7 @@
     "source_url": "https://files.instinct.com/ubjqwt45icd5",
     "source_name": "Makka Phone video checklist (live page)",
     "source_access": "PRIVATE",
-    "content_sha256": "023ac8fb3a467b5e28776149558139327a745e89883d666bc3771c8a28bb7354",
+    "content_sha256": "473b862e10e6f9b9496cb78b643f702bcc1e8bab7ac09649c4f31b956233a170",
     "sync": {
       "contract": "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim.",
       "command": "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build",
@@ -2336,7 +2336,7 @@
       "gate_position": null,
       "automated": false,
       "text": "هيكل الفيلم الطويل: ٥ نقاط ولكل مشهد حدث",
-      "detail": "خطاف في أول ٣ ث، مشكلة، محاولة تفشل، تحول، الحل بالخدمة، دعوة. ولكل مشهد سطر مكتوب: هدفه وإيه اللي اتغير فيه. مشهد ملوش حدث يتشال حتى لو شكله حلو."
+      "detail": "خطاف في أول ٣ ث، مشكلة، محاولة تفشل، تحول، الحل بالخدمة، دعوة. ولكل مشهد سطر مكتوب: هدفه وإيه اللي اتغير فيه. مشهد ملوش حدث يتشال حتى لو شكله حلو. ولو نقطة من الخمس نفسها ناقصة، المشهد يرجع للكتابة قبل التوليد، وممنوع التعليق الصوتي يغطي النقص."
     },
     {
       "seq": 98,
@@ -2966,7 +2966,7 @@
       "gate_position": null,
       "automated": false,
       "text": "اللودنيس بمرورين linear، مش loudnorm بمرور واحد",
-      "detail": "قياس بـloudnorm-scan.py الأول، وبعدين تطبيق الفلتر اللي بيرجعه (linear) على -١٤ LUFS، ومعاه -ar 48000 لأن loudnorm بيطلع ١٩٢ كيلو هرتز. المرور الواحد dynamic بيكبس المقاطع الهادية فالصوت بيتنفس. القمة الحقيقية -١ dBTP زي بند ٥٧ بالظبط، مفيش رقم تاني في القايمة. المصدر: مهارة ffmpeg-ops (MIT)."
+      "detail": "قياس بـloudnorm-scan.py الأول، وبعدين تطبيق الفلتر اللي بيرجعه (linear) على -١٤ LUFS، ومعاه -ar 48000 لأن loudnorm بيطلع ١٩٢ كيلو هرتز. المرور الواحد dynamic بيكبس المقاطع الهادية فالصوت بيتنفس. القمة الحقيقية -١ dBTP زي بند ٥٧ بالظبط، مفيش رقم تاني في القايمة. ولو الفحص فشل، أعد التصدير بالمرورين على نفس الملف، ومتقربش من الـgain يدوي، ولو الفرق لسه أكبر من ١ dB بعد المرتين يبقى الملف نفسه فيه مشكلة تتصلح من المصدر. المصدر: مهارة ffmpeg-ops (MIT)."
     },
     {
       "seq": 138,
