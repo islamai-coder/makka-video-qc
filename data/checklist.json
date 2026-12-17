@@ -1,12 +1,12 @@
 {
   "schema_version": "1.1.0",
   "meta": {
-    "generation": 31,
+    "generation": 32,
     "generated_at": "2026-12-13",
     "source_url": "https://files.instinct.com/ubjqwt45icd5",
     "source_name": "Makka Phone video checklist (live page)",
     "source_access": "PRIVATE",
-    "content_sha256": "5585244abd62d9105bfb500628374d4909cf6e3a770b8835e3839dba6ae344b4",
+    "content_sha256": "227183370a352ed718a53e500845a59ea72f850ebd611de4f011a3a81c064ef6",
     "sync": {
       "contract": "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim.",
       "command": "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build",
@@ -17,15 +17,15 @@
     "id": "makka-video-qc",
     "title_ar": "معيار فيديوهات مكة فون من السكريبت للنشر",
     "title_en": "Makka Phone video QC standard",
-    "generation": 31,
+    "generation": 32,
     "generated_at": "2026-12-13",
-    "item_count": 229,
+    "item_count": 232,
     "section_count": 17,
     "stage_count": 6,
     "automated_item_count": 28,
     "priority_counts": {
-      "P0": 107,
-      "P1": 93,
+      "P0": 109,
+      "P1": 94,
       "P2": 18
     },
     "priorities": {
@@ -101,7 +101,7 @@
       "gate_ar": "اللودنيس والقمة والتشويه وأول صوت والكلمات الممنوعة بتتقاس آليًا، وطبقة الصوت الكاملة (N82) بتتقفل باليد قبل توقيت السبتايتل.",
       "closes_when_ar": "ستيم الفويس نضيف ومنطوق صح، والطبقة كاملة: راوي، وعنوان منطوق، ومؤثرات، وكل شخصية بصوتها.",
       "example_ar": "الفويس اتسجل، وN11 طلع FAIL لأن القمة كانت فوق الحد. اتعمل تصحيح على ‎-١٤ LUFS، وN11 و٥٧ عدّوا، وبعدها بس اتوقّت السبتايتل.",
-      "item_count": 17,
+      "item_count": 18,
       "sections": [
         "edit-sound"
       ]
@@ -119,7 +119,7 @@
       "gate_ar": "بنود النص والجرافيك والإيقاع بتتقاس على الريل المجمّع، والراف كت ما بيتصدّرش قبل ما كل P0 فيها تعدي.",
       "closes_when_ar": "السبتايتل محروق ومطابق للكلام، والكارت واللوجو في مكانهم، ومفيش رقم بره جدول الأسعار ولا كلمة ممنوعة.",
       "example_ar": "بند ٣٦ (SSIM شريط السبتايتل) طلع ٠٫٩٧ بدل ٠٫٩٩ لأن الخط اتغير في الـASS. رجع للخط المعتمد واتقاس تاني وعدّى قبل التصدير.",
-      "item_count": 39,
+      "item_count": 40,
       "sections": [
         "edit-text",
         "edit-pace"
@@ -156,7 +156,7 @@
       "gate_ar": "اعتماد إسلام للنسخة دي بالذات (٧٠) قبل أي جدولة، وأي خطوة نشر فيها خطر حظر (٧٧) بترجع له.",
       "closes_when_ar": "النسخة معتمدة من إسلام، والكابشن جاهز، والميعاد والمنصة متسجلين.",
       "example_ar": "النسخة النهائية اتبعتت لإسلام مع تقرير البوابة، وردّ بالاعتماد، فاتجدولت ٢٠:٠٠ على الصفحة والإنستجرام.",
-      "item_count": 10,
+      "item_count": 11,
       "sections": [
         "publish"
       ]
@@ -271,7 +271,7 @@
       "slug": "sound",
       "label_ar": "الصوت · ١٧ بند · القايمة الكاملة",
       "note_ar": "البنود بتتفحص على ستيم الفويس قبل ما السبتايتل يتوقّت، عشان أي تصليح يحصل مرة واحدة.",
-      "item_count": 17
+      "item_count": 18
     },
     {
       "id": "edit-text",
@@ -281,7 +281,7 @@
       "slug": "text-graphics",
       "label_ar": "النص والجرافيك · ٣٠ بند · القايمة الكاملة",
       "note_ar": "",
-      "item_count": 30
+      "item_count": 31
     },
     {
       "id": "edit-pace",
@@ -311,7 +311,7 @@
       "slug": "publish",
       "label_ar": "قبل النشر والجدولة · ١٠ بنود · القايمة الكاملة",
       "note_ar": "",
-      "item_count": 10
+      "item_count": 11
     },
     {
       "id": "refs",
@@ -2984,6 +2984,20 @@
     },
     {
       "seq": 139,
+      "key": "N151",
+      "id": "N151",
+      "section": "edit-sound",
+      "stage": 3,
+      "priority": "P1",
+      "result_kind": "PASS/FAIL",
+      "gate": null,
+      "gate_position": null,
+      "automated": false,
+      "text": "المؤثر بيتختار من بيانات المكتبة وبيتسحب بـsidechain من التعليق",
+      "detail": "المكتبة عندنا 320 مؤثر WAV، 48 كيلوهرتز و24 بت، ترخيص CC0، وكل مؤثر معاه في sounds.json: المدة، ومستوى LUFS، ونقطة السنك، وإمتى يتستخدم ومتستخدمهوش إمتى. الاختيار من البيانات مش بالتخمين: المؤثر أطول من الحدث، ومستواه مناسب للتعليق، ونقطة السنك على الحركة. وبيتسحب بـsidechain من تراك التعليق عشان ما يغطيش على الكلام. القياس: اسم المؤثر ورقمه من المكتبة وأمر الـsidechain في تقرير المونتاج، وسماع المقطع مرة بالصوت ومرة من غير المؤثر."
+    },
+    {
+      "seq": 140,
       "key": "numbers",
       "id": "26",
       "section": "edit-text",
@@ -2999,7 +3013,7 @@
       "check_ar": "اقرا الفريم بصوت عالي وقارنه بالجدول، وأعد N1"
     },
     {
-      "seq": 140,
+      "seq": 141,
       "key": "complete",
       "id": "27",
       "section": "edit-text",
@@ -3015,7 +3029,7 @@
       "check_ar": "مقارنة سطر بسطر بالسمع، وأعد N8 على التوقيت"
     },
     {
-      "seq": 141,
+      "seq": 142,
       "key": "timing",
       "id": "28",
       "section": "edit-text",
@@ -3031,7 +3045,7 @@
       "check_ar": "بداية السطر ±٢٠٠ms من بداية الكلام، ونهايته ≤ ٥٠٠ms بعد آخر كلمة"
     },
     {
-      "seq": 142,
+      "seq": 143,
       "key": "claims",
       "id": "30",
       "section": "edit-text",
@@ -3047,7 +3061,7 @@
       "check_ar": "كل سطر خدمة أو وعد له تأكيد مسجل (N138)"
     },
     {
-      "seq": 143,
+      "seq": 144,
       "key": "unapproved-price",
       "id": "N83",
       "section": "edit-text",
@@ -3063,7 +3077,7 @@
       "check_ar": "كل رقم في السكريبت والكابشن والجرافيك له صف في الجدول"
     },
     {
-      "seq": 144,
+      "seq": 145,
       "key": "compliance-financial",
       "id": "N84",
       "section": "edit-text",
@@ -3079,7 +3093,7 @@
       "check_ar": "قراءة سطر سطر للفيديو والكابشن والجرافيك: صفر كلمة من القايمة"
     },
     {
-      "seq": 145,
+      "seq": 146,
       "key": "text-names",
       "id": "31",
       "section": "edit-text",
@@ -3095,7 +3109,7 @@
       "check_ar": "بحث نصي على الأسماء في الـASS والكابشن"
     },
     {
-      "seq": 146,
+      "seq": 147,
       "key": "text-disclaimer",
       "id": "32",
       "section": "edit-text",
@@ -3111,7 +3125,7 @@
       "check_ar": "بحث على نص الإخلاء في الـASS والكابشن: صفر"
     },
     {
-      "seq": 147,
+      "seq": 148,
       "key": "text-bars",
       "id": "33",
       "section": "edit-text",
@@ -3127,7 +3141,7 @@
       "check_ar": "الشريطين موجودين في مكانهم زي القالب"
     },
     {
-      "seq": 148,
+      "seq": 149,
       "key": "cover-opaque",
       "id": "35",
       "section": "edit-text",
@@ -3141,7 +3155,7 @@
       "detail": "الشريط الشفاف بيخلي الكلام القديم يبان من ورا النص الجديد. الدليل: كارت النهاية في v02، سطور الكارت القديمة بانت جوه الشريط الدهبي أول ٠٫٤ ثانية. الحل: رقعة معتمة بلون خلفية الكارت نفسه، وفوقها الشريط معتم. ومفيش أنيميشن عليها: الظهور التدريجي أو نبضة التكبير بيكشفوا النص القديم وحافة الرقعة، فالرقعة تبقى مكانها من أول فريم، والحركة تيجي من الزووم على الكارت، ولو عايزين نبضة تبقى للإضاءة بس. افحص كل فريم من بداية الرقعة ناقص ٠٫١ ث لحد بدايتها زائد ٠٫٥ ث."
     },
     {
-      "seq": 149,
+      "seq": 150,
       "key": "line-sync",
       "id": "N8",
       "section": "edit-text",
@@ -3157,7 +3171,7 @@
       "check_ar": "silencedetect: بداية ±٢٠٠ms، نهاية ≤ ٥٠٠ms، وكل مقطع كلام ≥ ٠٫٤ ث ليه سطر"
     },
     {
-      "seq": 150,
+      "seq": 151,
       "key": "reading-speed",
       "id": "N9",
       "section": "edit-text",
@@ -3173,7 +3187,7 @@
       "check_ar": "الحساب من الـASS: السرعة والمدة في الحد"
     },
     {
-      "seq": 151,
+      "seq": 152,
       "key": "right-margin",
       "id": "81",
       "section": "edit-text",
@@ -3189,7 +3203,7 @@
       "check_ar": "معاينة على موبايل حقيقي: مفيش كلمة ولا رقم تحت العمود"
     },
     {
-      "seq": 152,
+      "seq": 153,
       "key": "playthrough",
       "id": "63",
       "section": "edit-text",
@@ -3205,7 +3219,7 @@
       "check_ar": "المشاهدة مسجلة في نفس جلسة الموبايل بتاعة N81"
     },
     {
-      "seq": 153,
+      "seq": 154,
       "key": "brand",
       "id": "44",
       "section": "edit-text",
@@ -3221,7 +3235,7 @@
       "check_ar": "زوم على اللوجو في كل لقطة، ومراجعة الكارت"
     },
     {
-      "seq": 154,
+      "seq": 155,
       "key": "logo-once",
       "id": "46",
       "section": "edit-text",
@@ -3237,7 +3251,7 @@
       "check_ar": "عدّ اللوجو في كل لقطة = مرة واحدة"
     },
     {
-      "seq": 155,
+      "seq": 156,
       "key": "end-address",
       "id": "61",
       "section": "edit-text",
@@ -3253,7 +3267,7 @@
       "check_ar": "بحث نصي جوه الفيديو: العنوان الرئيسي بس"
     },
     {
-      "seq": 156,
+      "seq": 157,
       "key": "N79",
       "id": "N79",
       "section": "edit-text",
@@ -3269,7 +3283,7 @@
       "check_ar": "سكربت على الـASS: أطول سطر ≤ ٤٢ حرف"
     },
     {
-      "seq": 157,
+      "seq": 158,
       "key": "N80",
       "id": "N80",
       "section": "edit-text",
@@ -3285,7 +3299,7 @@
       "check_ar": "النص جوه x 65–1015 وy 269–1248 في نسخة الإعلان"
     },
     {
-      "seq": 158,
+      "seq": 159,
       "key": "N89",
       "id": "N89",
       "section": "edit-text",
@@ -3301,7 +3315,7 @@
       "check_ar": "رقم الـFontsize في الـASS + فريم من التصدير على مقاس الموبايل"
     },
     {
-      "seq": 159,
+      "seq": 160,
       "key": "N90",
       "id": "N90",
       "section": "edit-text",
@@ -3317,7 +3331,7 @@
       "check_ar": "أفتح بكسل في الحرف مقابل أغمق بكسل حواليه ≥ ٤٫٥ والأفضل ٧:١"
     },
     {
-      "seq": 160,
+      "seq": 161,
       "key": "N99",
       "id": "N99",
       "section": "edit-text",
@@ -3331,7 +3345,7 @@
       "detail": "الحرق بـsubtitles filter (بيحتاج re-encode، فمينفعش مع -c:v copy)، والخط والحدود بـforce_style، والمقاسات من الثوابت بتاعة الصفحة مش من رقم في دماغنا. قبل الفلتر ادخل مجلد ملف السبتايتل واستخدم اسم نسبي، لأن مسارات الفلتر بتفشل مع النقطتين والباك سلاش، وده أكتر مكان بيقع فيه الحرق. المصدر: مهارة ffmpeg-ops (MIT)."
     },
     {
-      "seq": 161,
+      "seq": 162,
       "key": "N102",
       "id": "N102",
       "section": "edit-text",
@@ -3347,7 +3361,7 @@
       "check_ar": "مفيش جملة بمستوى تاني غير باقي النص"
     },
     {
-      "seq": 162,
+      "seq": 163,
       "key": "N103",
       "id": "N103",
       "section": "edit-text",
@@ -3363,7 +3377,7 @@
       "check_ar": "بحث على الكلمات الفصحى في النص: صفر"
     },
     {
-      "seq": 163,
+      "seq": 164,
       "key": "N104",
       "id": "N104",
       "section": "edit-text",
@@ -3379,7 +3393,7 @@
       "check_ar": "بحث على الكلمة: صيغة واحدة في النص كله"
     },
     {
-      "seq": 164,
+      "seq": 165,
       "key": "N105",
       "id": "N105",
       "section": "edit-text",
@@ -3395,7 +3409,7 @@
       "check_ar": "مفيش اسم اتحول لفصحى، ومفيش اسم مكتوب بطريقتين"
     },
     {
-      "seq": 165,
+      "seq": 166,
       "key": "N106",
       "id": "N106",
       "section": "edit-text",
@@ -3411,7 +3425,7 @@
       "check_ar": "القايمة كلها صفر على النص"
     },
     {
-      "seq": 166,
+      "seq": 167,
       "key": "N107",
       "id": "N107",
       "section": "edit-text",
@@ -3427,7 +3441,7 @@
       "check_ar": "انسخ النص زي ما هو: بيلزق نضيف من غير أي علامة زيادة"
     },
     {
-      "seq": 167,
+      "seq": 168,
       "key": "N137",
       "id": "N137",
       "section": "edit-text",
@@ -3443,7 +3457,7 @@
       "check_ar": "فريم أول وآخر ظهور، وقياس حدود البكسل: x من 0 لـ850 وy من 270 لـ1440"
     },
     {
-      "seq": 168,
+      "seq": 169,
       "key": "N144",
       "id": "N144",
       "section": "edit-text",
@@ -3459,7 +3473,21 @@
       "check_ar": "بحث على الأرقام في القايمة: مفيش غير ٢٧٠ و١٤٤٠ و٢٣٠، ومعاهم N80 للمنصة"
     },
     {
-      "seq": 169,
+      "seq": 170,
+      "key": "N150",
+      "id": "N150",
+      "section": "edit-text",
+      "stage": 4,
+      "priority": "P0",
+      "result_kind": "PASS/FAIL",
+      "gate": null,
+      "gate_position": null,
+      "automated": false,
+      "text": "النص العربي المحروق بـNoto Sans Arabic أو PIL+RAQM، وممنوع Noto Kufi",
+      "detail": "Noto Kufi Arabic بيسقط مربعات فاضية في ffmpeg، في libass وفي drawtext، والغلط ما بيبانش غير في الملف النهائي. أي نص عربي محروق يتكتب بـNoto Sans Arabic أو PIL مع RAQM. القياس: افتح أول ثلاث ثواني من التصدير وشوف النص بعينك؛ أي مربع فاضي = FAIL، والتصدير يتعاد بالخط الصح. السبب: مربعات فاضية طلعت في شغلنا والخط المستخدم كان Noto Kufi."
+    },
+    {
+      "seq": 171,
       "key": "hook-3s",
       "id": "38",
       "section": "edit-pace",
@@ -3475,7 +3503,7 @@
       "check_ar": "PySceneDetect + متوسط الإضاءة ٤٥–٢٠٠ + InsightFace على الفريم الأول"
     },
     {
-      "seq": 170,
+      "seq": 172,
       "key": "duration",
       "id": "39",
       "section": "edit-pace",
@@ -3491,7 +3519,7 @@
       "check_ar": "الرقمين من ffprobe مسجلين في التقرير"
     },
     {
-      "seq": 171,
+      "seq": 173,
       "key": "rhythm",
       "id": "40",
       "section": "edit-pace",
@@ -3505,7 +3533,7 @@
       "detail": "مش كل اللقطات ٤٫٨ ثانية، ومفيش ٣ لقطات ورا بعض بنفس الطول ±٠٫٢ ث. احذف اللقطة أو الفكرة اللي بتعيد اللي قبلها من غير إضافة."
     },
     {
-      "seq": 172,
+      "seq": 174,
       "key": "end-card",
       "id": "41",
       "section": "edit-pace",
@@ -3521,7 +3549,7 @@
       "check_ar": "المدة من ffprobe، والاسم والعنوان متسمعين"
     },
     {
-      "seq": 173,
+      "seq": 175,
       "key": "joins",
       "id": "42",
       "section": "edit-pace",
@@ -3537,7 +3565,7 @@
       "check_ar": "اسمع نقطة الوصل بين كل كليبين: مفيش تكرار"
     },
     {
-      "seq": 174,
+      "seq": 176,
       "key": "merged-style",
       "id": "43",
       "section": "edit-pace",
@@ -3553,7 +3581,7 @@
       "check_ar": "قارن بفريم القالب: الخلفية مموهة وفيها لمسة حمرا ومفيش شريط مسطح"
     },
     {
-      "seq": 175,
+      "seq": 177,
       "key": "N94",
       "id": "N94",
       "section": "edit-pace",
@@ -3569,7 +3597,7 @@
       "check_ar": "علّم على التايم لاين: مفيش مقطع أطول من ٣–٤ ث من غير تغيير"
     },
     {
-      "seq": 176,
+      "seq": 178,
       "key": "N96",
       "id": "N96",
       "section": "edit-pace",
@@ -3585,7 +3613,7 @@
       "check_ar": "--doctor بيرجع صفر أخطار وexit 0"
     },
     {
-      "seq": 177,
+      "seq": 179,
       "key": "N100",
       "id": "N100",
       "section": "edit-pace",
@@ -3599,7 +3627,7 @@
       "detail": "-ss قبل -i دايماً، و -ss و -to على نفس الجهة (لو -ss قبل و-to بعد، الـto يبقى مدة مش موضع، وده انحراف صامت). القص بالنسخ بيقف على أقرب keyframe: قيس الانحراف بـprobe-media.py --keyframes-near، وزوّد -avoid_negative_ts make_zero. لو الانحراف مش مسموح، re-encode بـcrf 18. وأي فلتر مع -c:v copy خطأ من الأصل. المصدر: مهارة ffmpeg-ops (MIT)."
     },
     {
-      "seq": 178,
+      "seq": 180,
       "key": "export-spec",
       "id": "58",
       "section": "final",
@@ -3615,7 +3643,7 @@
       "check_ar": "ffprobe على الملف: العرض والطول والمعدل والكوديك وصيغة البكسل"
     },
     {
-      "seq": 179,
+      "seq": 181,
       "key": "version",
       "id": "59",
       "section": "final",
@@ -3631,7 +3659,7 @@
       "check_ar": "الاسم مطابق للصيغة، ورقم النسخة زاد بعد التعديل"
     },
     {
-      "seq": 180,
+      "seq": 182,
       "key": "av-duration",
       "id": "N5",
       "section": "final",
@@ -3647,7 +3675,7 @@
       "check_ar": "ffprobe على الستريمين: الفرق ≤ ٠٫١ ث وstart_time صفر"
     },
     {
-      "seq": 181,
+      "seq": 183,
       "key": "upload-spec",
       "id": "N13",
       "section": "final",
@@ -3663,7 +3691,7 @@
       "check_ar": "moov قبل mdat، والكوديك H.264 مع AAC، ومفيش variable frame rate"
     },
     {
-      "seq": 182,
+      "seq": 184,
       "key": "colour-tags",
       "id": "65",
       "section": "final",
@@ -3679,7 +3707,7 @@
       "check_ar": "ffprobe: color_range وcolor_space وcolor_primaries كلهم متسجلين"
     },
     {
-      "seq": 183,
+      "seq": 185,
       "key": "levels",
       "id": "57",
       "section": "final",
@@ -3695,7 +3723,7 @@
       "check_ar": "ebur128 على ملف التصدير: من -١٤٫٥ لـ-١٣٫٥ والقمة ≤ -١ dBTP"
     },
     {
-      "seq": 184,
+      "seq": 186,
       "key": "black-frames",
       "id": "66",
       "section": "final",
@@ -3711,7 +3739,7 @@
       "check_ar": "blackdetect: صفر فترة ≥ ٠٫٢ ث"
     },
     {
-      "seq": 185,
+      "seq": 187,
       "key": "frozen-frames",
       "id": "67",
       "section": "final",
@@ -3727,7 +3755,7 @@
       "check_ar": "freezedetect بـn=0.001 وd=0.5: صفر وقفة خارج الكارت"
     },
     {
-      "seq": 186,
+      "seq": 188,
       "key": "dead-air",
       "id": "N10",
       "section": "final",
@@ -3743,7 +3771,7 @@
       "check_ar": "silencedetect -35dB d=0.7: صفر صمت ≥ ٠٫٧ ث"
     },
     {
-      "seq": 187,
+      "seq": 189,
       "key": "mono-safety",
       "id": "N12",
       "section": "final",
@@ -3759,7 +3787,7 @@
       "check_ar": "ebur128 على pan=mono: الفرق ≤ ١٫٥ LU وaphasemeter ≥ ٠"
     },
     {
-      "seq": 188,
+      "seq": 190,
       "key": "sub-band",
       "id": "36",
       "section": "final",
@@ -3775,7 +3803,7 @@
       "check_ar": "ssim بين الشريط والمرجع ≥ ٠٫٩٩"
     },
     {
-      "seq": 189,
+      "seq": 191,
       "key": "shot-map",
       "id": "47",
       "section": "final",
@@ -3791,7 +3819,7 @@
       "check_ar": "PySceneDetect: العدد = لقطات المونتاج، وأقصر لقطة في الحد"
     },
     {
-      "seq": 190,
+      "seq": 192,
       "key": "dup-shots",
       "id": "48",
       "section": "final",
@@ -3807,7 +3835,7 @@
       "check_ar": "pHash: مسافة ≥ ٨ بين كل لقطتين"
     },
     {
-      "seq": 191,
+      "seq": 193,
       "key": "master-diff",
       "id": "68",
       "section": "final",
@@ -3823,7 +3851,7 @@
       "check_ar": "ssim بين التصدير والماستر ≥ ٠٫٩٨"
     },
     {
-      "seq": 192,
+      "seq": 194,
       "key": "final-recheck",
       "id": "62",
       "section": "final",
@@ -3839,7 +3867,7 @@
       "check_ar": "التقرير مكتوب فيه اسم وبصمة آخر تصدير"
     },
     {
-      "seq": 193,
+      "seq": 195,
       "key": "run-report",
       "id": "69",
       "section": "final",
@@ -3855,7 +3883,7 @@
       "check_ar": "كل بند في التقرير بحدّه وقياسه ونتيجته، وصفر FAIL في P0"
     },
     {
-      "seq": 194,
+      "seq": 196,
       "key": "N75",
       "id": "N75",
       "section": "final",
@@ -3871,7 +3899,7 @@
       "check_ar": "ffprobe على الملف وفريم على ١٠٠٪: مفيش نعومة ولا بكسلة"
     },
     {
-      "seq": 195,
+      "seq": 197,
       "key": "N76",
       "id": "N76",
       "section": "final",
@@ -3887,7 +3915,7 @@
       "check_ar": "ffprobe على التصدير: البروفايل والـGOP ومواصفات الصوت"
     },
     {
-      "seq": 196,
+      "seq": 198,
       "key": "N77",
       "id": "N77",
       "section": "final",
@@ -3903,7 +3931,7 @@
       "check_ar": "signalstats: 16–235 (المسموح 5–246)"
     },
     {
-      "seq": 197,
+      "seq": 199,
       "key": "N78",
       "id": "N78",
       "section": "final",
@@ -3919,7 +3947,7 @@
       "check_ar": "النسختين موجودتين، والنص مش مقصوص ولا متداخل"
     },
     {
-      "seq": 198,
+      "seq": 200,
       "key": "logo-in-video",
       "id": "N81",
       "section": "final",
@@ -3935,7 +3963,7 @@
       "check_ar": "أول لقطة وآخر لقطة قبل الكارت: اللوجو موجود ومش متداخل"
     },
     {
-      "seq": 199,
+      "seq": 201,
       "key": "N98",
       "id": "N98",
       "section": "final",
@@ -3951,7 +3979,7 @@
       "check_ar": "quality-compare.py --metrics ssim,psnr: SSIM ≥ ٠٫٩٧ وPSNR ≥ ٣٨ على الـmin"
     },
     {
-      "seq": 200,
+      "seq": 202,
       "key": "N101",
       "id": "N101",
       "section": "final",
@@ -3967,7 +3995,7 @@
       "check_ar": "ffprobe على الملف، وأمر التصدير المسجل في التقرير مطابق"
     },
     {
-      "seq": 201,
+      "seq": 203,
       "key": "N135",
       "id": "N135",
       "section": "final",
@@ -3983,7 +4011,7 @@
       "check_ar": "التقرير صفر FAIL في P0 وصفر «مش مفحوص» وصفر P1 مفتوح، وكل N/A بسببه"
     },
     {
-      "seq": 202,
+      "seq": 204,
       "key": "N136",
       "id": "N136",
       "section": "final",
@@ -3999,7 +4027,7 @@
       "check_ar": "المشاهدة مسجلة في تقرير الفحص بتاريخها"
     },
     {
-      "seq": 203,
+      "seq": 205,
       "key": "N140",
       "id": "N140",
       "section": "final",
@@ -4015,7 +4043,7 @@
       "check_ar": "ملفين اختبار على البند ده: سليم PASS ومعيوب FAIL"
     },
     {
-      "seq": 204,
+      "seq": 206,
       "key": "N145",
       "id": "N145",
       "section": "final",
@@ -4031,7 +4059,7 @@
       "check_ar": "مراجعة مجموعة العيب (اللوجو، النص المولّد): نفس التعريف والحد والدرجة"
     },
     {
-      "seq": 205,
+      "seq": 207,
       "key": "N146",
       "id": "N146",
       "section": "final",
@@ -4047,7 +4075,7 @@
       "check_ar": "أول وآخر حرف ونقطتين: الفرق ≤ ٢ فريم"
     },
     {
-      "seq": 206,
+      "seq": 208,
       "key": "N148",
       "id": "N148",
       "section": "final",
@@ -4061,7 +4089,7 @@
       "detail": "تقرير الاعتماد بيتسجل فيه SHA-256 للفيديو والغلاف والكابشن وملف الـASS ونسخة جدول الأسعار. وقبل الجدولة بيتحسب تاني ويتقارن. لو البصمة اتغيرت، الاعتماد بيسقط والفيديو يرجع للفحص. القياس: sha256sum على الخمسة وقت الاعتماد ووقت الجدولة. رقم النسخة واسم الملف (59) مش بيمنعوا استبدال المحتوى تحت نفس الاسم."
     },
     {
-      "seq": 207,
+      "seq": 209,
       "key": "pub-approved",
       "id": "70",
       "section": "publish",
@@ -4077,7 +4105,7 @@
       "check_ar": "رسالة الاعتماد محفوظة بنفس اسم وبصمة النسخة"
     },
     {
-      "seq": 208,
+      "seq": 210,
       "key": "pub-caption",
       "id": "71",
       "section": "publish",
@@ -4093,7 +4121,7 @@
       "check_ar": "مقارنة بـN2 وN1: رقم صح وخدمة وسعر مؤكدين"
     },
     {
-      "seq": 209,
+      "seq": 211,
       "key": "pub-branch",
       "id": "72",
       "section": "publish",
@@ -4109,7 +4137,7 @@
       "check_ar": "آخر سطرين في الكابشن فيهم الفرع، والفيديو مفيهوش"
     },
     {
-      "seq": 210,
+      "seq": 212,
       "key": "constants-literal",
       "id": "N2",
       "section": "publish",
@@ -4125,7 +4153,7 @@
       "check_ar": "string compare بين الكابشن والكارت والثوابت: صفر فرق"
     },
     {
-      "seq": 211,
+      "seq": 213,
       "key": "pub-first-comment",
       "id": "73",
       "section": "publish",
@@ -4141,7 +4169,7 @@
       "check_ar": "التعليق مطابق للقالب المعتمد"
     },
     {
-      "seq": 212,
+      "seq": 214,
       "key": "pub-spacing",
       "id": "75",
       "section": "publish",
@@ -4157,7 +4185,7 @@
       "check_ar": "آخر فيديو منشور مختلف الموضوع، والميعاد متسجل"
     },
     {
-      "seq": 213,
+      "seq": 215,
       "key": "pub-slot",
       "id": "76",
       "section": "publish",
@@ -4173,7 +4201,7 @@
       "check_ar": "ffprobe على التصدير: البروفايل والـGOP والصوت"
     },
     {
-      "seq": 214,
+      "seq": 216,
       "key": "pub-platform",
       "id": "77",
       "section": "publish",
@@ -4189,7 +4217,7 @@
       "check_ar": "ردّه محفوظ، والخطوة اتنفذت بعده"
     },
     {
-      "seq": 215,
+      "seq": 217,
       "key": "pub-1h",
       "id": "79",
       "section": "publish",
@@ -4205,7 +4233,7 @@
       "check_ar": "سطر مراجعة بعد ساعة في التقرير"
     },
     {
-      "seq": 216,
+      "seq": 218,
       "key": "N147",
       "id": "N147",
       "section": "publish",
@@ -4219,7 +4247,21 @@
       "detail": "لو ظهر خطأ بعد النشر، الإجراء موحد ومكتوب في نفس اليوم: وقت الاكتشاف، سبب الخطأ، قرار (إخفاء/تعديل/سيب)، النسخة البديلة المعتمدة، ومين اتحط في الصورة. القياس: سطر في تقرير المراجعة بعد ساعة (79) أو أي بلاغ بعد كده. الفرق عن 79 إن 79 بترصد، والبند ده بيقول نعمل إيه."
     },
     {
-      "seq": 217,
+      "seq": 219,
+      "key": "N149",
+      "id": "N149",
+      "section": "publish",
+      "stage": 6,
+      "priority": "P0",
+      "result_kind": "PASS/FAIL",
+      "gate": null,
+      "gate_position": null,
+      "automated": false,
+      "text": "سجل أصل لكل فيديو ومفتاح موضوع قبل الجدولة",
+      "detail": "لكل فيديو سطر في سجل الأصول قبل ما يتجدول: sha256 للملف، والمدة، وأول فريم، ومفتاح موضوع للبوست، والكابشن، واللينك المنشور. وقبل أي جدولة بيتشغّل فحص على السجل: نفس البصمة أو نفس أول فريم = الفيديو ده اتنشر قبل كده، ونفس مفتاح الموضوع = الموضوع ده نزل قريب. أي تصادم بيوقف الجدولة لحد ما القرار يتسجل. القياس: سطر الفحص في تقرير الجدولة بتاريخه ونتيجته، ومفيش جدولة من غيره. السبب: نفس الريل نزل أربع أيام ورا بعض (١٦ ديسمبر ٢٠٢٦) لأن كل يوم كان بيتعامل كإنه فيديو جديد."
+    },
+    {
+      "seq": 220,
       "key": "ref-shop",
       "id": null,
       "section": "refs",
@@ -4233,7 +4275,7 @@
       "detail": "٨ ملفات اترفعوا ٧ ديسمبر ٢٠٢٦: دخول المحل، كاشير ورفوف، لافتة وكاشير، لافتة مضيئة، واجهة وداخل ليل، شارع ليل، شارع نهار، وصورة شارع مرجعية. الرابط: https://drive.google.com/drive/folders/1yu8lTVO6WTVbWuObQ4cIfiVlAkgAa5rG"
     },
     {
-      "seq": 218,
+      "seq": 221,
       "key": "ref-identity",
       "id": null,
       "section": "refs",
@@ -4247,7 +4289,7 @@
       "detail": "المارد من كل الزوايا، الواجهة نهار وليل، اللافتة، البوستر الأحمر، اللوجو، الألوان، وشيتات عم صلاح ومصطفى وأم أحمد."
     },
     {
-      "seq": 219,
+      "seq": 222,
       "key": "ref-stylekit",
       "id": null,
       "section": "refs",
@@ -4261,7 +4303,7 @@
       "detail": "جوّه مجلد Style Pack على الدرايف: اللوجو الشفاف ١٣١٠×١٣١٠، كارت النهاية، ملف الصوت، وSTYLE_SPEC (الخط والألوان وستايل السبتايتل). الرابط: https://drive.google.com/drive/folders/1Rnegc4GAZmZAb6xemYZaSGmDCYZXVTA3"
     },
     {
-      "seq": 220,
+      "seq": 223,
       "key": "ref-inventory",
       "id": null,
       "section": "refs",
@@ -4275,7 +4317,7 @@
       "detail": "٣٢ مرجع اتفحصوا، وكل أصل وفين محفوظ في صفحة واحدة."
     },
     {
-      "seq": 221,
+      "seq": 224,
       "key": "ref-missing-font",
       "id": null,
       "section": "refs",
@@ -4289,7 +4331,7 @@
       "detail": "٧ أوزان (400 لـ900) + النسخة المتغيرة، ومعاهم OFL.txt وREADME. اتسلم ١٠ ديسمبر ٢٠٢٦ ٢:٤٣ م. الرابط: https://drive.google.com/drive/folders/1FbHaLI07_aM506juXCzecHM3Zg1gII8k"
     },
     {
-      "seq": 222,
+      "seq": 225,
       "key": "ref-missing-audio",
       "id": null,
       "section": "refs",
@@ -4303,7 +4345,7 @@
       "detail": "١٩ ملف صوتي: ٤ موسيقى ومؤثرات المحل والفلوس والورق، ومعاهم SOURCES.txt فيه التراخيص. اتسلموا ١٠ ديسمبر ٢٠٢٦. الرابط: https://drive.google.com/drive/folders/1wuAo7cBJJJVZByy3RV-glwt7naXZNpqf"
     },
     {
-      "seq": 223,
+      "seq": 226,
       "key": "ref-missing-srt",
       "id": null,
       "section": "refs",
@@ -4317,7 +4359,7 @@
       "detail": "موجود لحلقة يوم القبض وحلقة ٣ بس (makka-payday-42s.ar.srt وmakka-ep3-lamp-44s.ar.srt)، مش لكل الحلقات. اتسلموا ١٠ ديسمبر ٢٠٢٦. الرابط: https://drive.google.com/drive/folders/11xQXo9LA89fkIKitZ_RV3Flqkbki3keF"
     },
     {
-      "seq": 224,
+      "seq": 227,
       "key": "ref-missing-chars",
       "id": null,
       "section": "refs",
@@ -4331,7 +4373,7 @@
       "detail": "٥ صور: عم صلاح، ومصطفى، وأم أحمد، والمارد (زوايا + turnaround). اتسلموا ١٠ ديسمبر ٢٠٢٦. الرابط: https://drive.google.com/drive/folders/1tJwCWvtTL0hSxrOX-Kzx1KoQEzFEAiQb"
     },
     {
-      "seq": 225,
+      "seq": 228,
       "key": "ref-missing-endcard",
       "id": null,
       "section": "refs",
@@ -4345,7 +4387,7 @@
       "detail": "نسخة معاد بناؤها: end-card-1080x1920.png وend-card-gold-cta-1080x1920.png وفيديو ٥ ث. الشريط الذهبي فيها مش الأصل. اتسلمت ١٠ ديسمبر ٢٠٢٦. الرابط: https://drive.google.com/drive/folders/13IAWPQEviA2RxATEkwLRypJDt7h7_VFB"
     },
     {
-      "seq": 226,
+      "seq": 229,
       "key": "ref-missing-logo",
       "id": null,
       "section": "refs",
@@ -4359,7 +4401,7 @@
       "detail": "ماستر JPG ١٢٥٤×١٢٥٤ بكسل (اسم الملف بيقول ١٠٧٢، والمقاس الحقيقي ١٢٥٤) — ده الأصل الموجود عندنا، مش ملف فيكتور. اتقارن ١٠ ديسمبر ٢٠٢٦ باللوجو المعتمد في شيت الهوية وبالنسخة الشفافة اللي الريلز بتستخدمها: نفس الحروف والنِسَب وأيقونة الموبايل وخطوط السرعة، والنسخة الشفافة (١٣١٠×١٣١٠) متقطوعة من نفس الصورة. الصورة اللي اتبعتت على واتساب مش محفوظة كملف، فالماستر ده أعلى جودة عندنا. الرابط: https://drive.google.com/drive/folders/1CVpJhmAN9HuY4QySOdPwJverjG5aqu-K"
     },
     {
-      "seq": 227,
+      "seq": 230,
       "key": "script-facts",
       "id": "8",
       "section": "appendix",
@@ -4375,7 +4417,7 @@
       "check_ar": "كل رقم وتاريخ في الفيلم له مصدر مؤكد"
     },
     {
-      "seq": 228,
+      "seq": 231,
       "key": "shot-hero",
       "id": "21",
       "section": "appendix",
@@ -4391,7 +4433,7 @@
       "check_ar": "الفريمات: مفيش عبيد ولا صف فرنسي، وأهل البلد ثابتين"
     },
     {
-      "seq": 229,
+      "seq": 232,
       "key": "text-place-date",
       "id": "34",
       "section": "appendix",

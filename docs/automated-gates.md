@@ -1,5 +1,5 @@
 <!-- Generated from data/checklist.json by tools/qc.py build. Do not edit by hand. -->
-<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 31 · 2026-12-13 -->
+<!-- Source of truth: https://files.instinct.com/ubjqwt45icd5 · generation 32 · 2026-12-13 -->
 
 
 # البوابات الآلية
