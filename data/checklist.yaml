@@ -1,15 +1,15 @@
 # Makka Phone video QC checklist — machine-readable mirror of data/checklist.json
 # Generated file. Do not edit by hand: change the live page, sync, then rebuild.
-# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 32, 2026-12-13)
+# Source of truth: https://files.instinct.com/ubjqwt45icd5 (generation 33, 2026-12-13)
 
 schema_version: "1.1.0"
 meta:
-  generation: 32
+  generation: 33
   generated_at: "2026-12-13"
   source_url: "https://files.instinct.com/ubjqwt45icd5"
   source_name: "Makka Phone video checklist (live page)"
   source_access: "PRIVATE"
-  content_sha256: "473b862e10e6f9b9496cb78b643f702bcc1e8bab7ac09649c4f31b956233a170"
+  content_sha256: "9542381be3a87d31b90bb4bc96b299e92c637c94bbc3b4c86ed36f9ae4c486be"
   sync:
     contract: "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim."
     command: "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build"
@@ -18,7 +18,7 @@ checklist:
   id: "makka-video-qc"
   title_ar: "معيار فيديوهات مكة فون من السكريبت للنشر"
   title_en: "Makka Phone video QC standard"
-  generation: 32
+  generation: 33
   generated_at: "2026-12-13"
   item_count: 232
   section_count: 17
@@ -2913,8 +2913,8 @@ items:
     gate: null
     gate_position: null
     automated: false
-    text: "النص العربي المحروق بـNoto Sans Arabic أو PIL+RAQM، وممنوع Noto Kufi"
-    detail: "Noto Kufi Arabic بيسقط مربعات فاضية في ffmpeg، في libass وفي drawtext، والغلط ما بيبانش غير في الملف النهائي. أي نص عربي محروق يتكتب بـNoto Sans Arabic أو PIL مع RAQM. القياس: افتح أول ثلاث ثواني من التصدير وشوف النص بعينك؛ أي مربع فاضي = FAIL، والتصدير يتعاد بالخط الصح. السبب: مربعات فاضية طلعت في شغلنا والخط المستخدم كان Noto Kufi."
+    text: "النص العربي المحروق بخط معتمد ويطلع سليم في التصدير"
+    detail: "النص العربي المحروق لازم يطلع سليم في ملف التصدير: الحروف متصلة، اتجاه الكلام صحيح، والأرقام مطابقة للمصدر، وصفر مربعات فاضية. افحص أول ٣ ثواني وكارت النهاية بالحجم الكامل على الملف النهائي، مش على معاينة مصغرة. السبب: Noto Kufi ظهر منه مربعات فاضية مع libass وdrawtext. الشرط هنا سلامة الشكل النهائي، مش اسم الخط. لو الخط المعتمد فشل مع محرك الحرق، جرّب مسار تشكيل موثوق زي PIL مع RAQM بنفس الخط قبل ما تغيّر الشكل. القياس: فريمات أول ٣ ثواني وكارت النهاية من التصدير بالحجم الكامل، حروف متصلة، اتجاه صحيح، أرقام مطابقة للمصدر، وصفر مربعات."
     fix_ar: "اكتب كل نص عربي محروق بـNoto Sans Arabic أو PIL مع RAQM، وشيل Noto Kufi من libass وdrawtext، وأعد التصدير"
     check_ar: "فريمات أول ٣ ثواني من التصدير بالعين: صفر مربع فاضي، وأي مربع = إعادة تصدير بالخط الصح"
   - seq: 171
