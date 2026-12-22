@@ -26,7 +26,7 @@ py --version
 
 ```bash
 python3 tools/qc.py validate
-# ok: 229 items, 17 sections, 6 stages, 28 automated, generation 29
+# ok: 232 items, 17 sections, 6 stages, 28 automated, generation 33
 ```
 
 لو ظهر أي `ERROR`، البيانات مش سليمة، وما تشتغلش عليها لحد ما تتصحح.
@@ -39,7 +39,7 @@ python3 tools/qc.py run-sheet --stage 3
 
 ```text
 RUN SHEET · المرحلة ٣ من ٦ — الصوت
-17 بند · 3 آلي · جيل 29
+18 بند · 3 آلي · جيل 33
 
 ## الصوت (17)
 البنود بتتفحص على ستيم الفويس قبل ما السبتايتل يتوقّت، عشان أي تصليح يحصل مرة واحدة.
