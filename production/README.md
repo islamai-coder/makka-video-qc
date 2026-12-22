@@ -9,7 +9,8 @@
 1. [AGENTS.md](../AGENTS.md): سياسة التشغيل وبوابات القايمة.
 2. [هوية مكة فون والشخصيات](IDENTITY.md) + [فهرس الأصول](assets.json). افتح الصور الفعلية قبل ما تكتب برومبت، مش مجرد أسماء الملفات.
 3. [خطوات الإنتاج](WORKFLOW.md) ثم [قالب المشروع](episode.template.json) و[مثال من سكريبت لستوري بورد](EXAMPLE.md).
-4. [القايمة الأصلية](../data/checklist.json) و[ثوابتها](../docs/constants.md) و[البوابات الآلية](../docs/automated-gates.md). اقرا ورقة المرحلة من `tools/qc.py` وقت تنفيذها.
+4. [البرومبتات الجاهزة](PROMPTS.md) + [دليل الصوت واللهجة](VOICE.md) + [سجل الأخطاء](LESSONS.md).
+5. [القايمة الأصلية](../data/checklist.json) و[ثوابتها](../docs/constants.md) و[البوابات الآلية](../docs/automated-gates.md). اقرا ورقة المرحلة من `tools/qc.py` وقت تنفيذها.
 
 The production layer tells you what to make and how to hand it off. `data/checklist.json` is still the only QC item source. Its item text, details, ordering, priorities and sync are not rewritten here. Where a production example or an older style file disagrees with the current QC snapshot, use the current QC and do not silently change brand choices.
 
