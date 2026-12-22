@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "episode_id": "example-electricity-plan",
+  "revision": "v01",
+  "state": "PLAN_ONLY",
+  "script": {
+    "source": "EXAMPLE.md",
+    "revision": "illustration-v01",
+    "service_ar": "شحن كارت الكهربا",
+    "source_text_ar": "مصطفى يبص للكارت قدام المحل، والمارد يساعده عند الكاشير. نقفل باسم المحل وعنوان الفرع الرئيسي وطلب المتابعة.",
+    "proposed_fixes_ar": []
+  },
+  "checklist": {
+    "generation": null,
+    "content_sha256": null
+  },
+  "claims": [],
+  "cast": [
+    {
+      "name_ar": "مصطفى",
+      "reference_id": "mostafa",
+      "voice_profile_id": null
+    },
+    {
+      "name_ar": "المارد",
+      "reference_id": "maared",
+      "voice_profile_id": null
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01-A",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "reference_ids": [
+        "mostafa",
+        "shop_day"
+      ],
+      "action_ar": "يتردد عند الباب",
+      "speaker_ar": "",
+      "dialogue_voweled_ar": "",
+      "overlay_ar": "هوك أحمر في المونتاج"
+    },
+    {
+      "id": "S02-A",
+      "start_ms": 3000,
+      "end_ms": 8000,
+      "reference_ids": [
+        "maared",
+        "mostafa",
+        "shop_inside"
+      ],
+      "action_ar": "يشير للكارت",
+      "speaker_ar": "المارد",
+      "dialogue_voweled_ar": "نِبُصّ عَ الكَارْت سَوَا؟",
+      "overlay_ar": ""
+    },
+    {
+      "id": "S02-B",
+      "start_ms": 8000,
+      "end_ms": 13000,
+      "reference_ids": [
+        "shop_inside"
+      ],
+      "action_ar": "ينزل الكارت على الكاشير، من غير بيانات",
+      "speaker_ar": "الراوي عند الحاجة",
+      "dialogue_voweled_ar": "",
+      "overlay_ar": ""
+    },
+    {
+      "id": "S03-A",
+      "start_ms": 13000,
+      "end_ms": 18000,
+      "reference_ids": [
+        "logo",
+        "kufi"
+      ],
+      "action_ar": "كارت في المونتاج، مش في المولد",
+      "speaker_ar": "راوي",
+      "dialogue_voweled_ar": "مَكَّة فُون، جُهَيْنَة، سُوهَاج",
+      "overlay_ar": "تابعنا ولايك وشير"
+    }
+  ],
+  "gates": {
+    "stills_approval": null,
+    "final_approval": null,
+    "paid_generation_authorized": false,
+    "publish_authorized": false
+  },
+  "output": {
+    "duration_ms": 18000,
+    "aspect": "9:16",
+    "stage_results": {},
+    "files": []
+  },
+  "blockers": [
+    "مثال تدريبي، لا توليد ولا نشر",
+    "مطلوب تأكيد تفاصيل الخدمة والاعتماد قبل أي تنفيذ"
+  ]
+}

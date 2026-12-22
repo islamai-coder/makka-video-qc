@@ -11,6 +11,30 @@ Read this file top to bottom before you check anything. Then load the data.
 - Human docs: `README.md`, `docs/` (one document per stage), `GLOSSARY.md`
 - Source of truth: <https://files.instinct.com/ubjqwt45icd5> — the repo is generated from it
 
+## 0. Read in this order
+
+A model that is handed a script and this repository should open these in this sequence. Each step
+answers a question the next one needs.
+
+1. `START_HERE.md` — the one-line entry: you have a script, this is where you start.
+2. **This file** — the rules: six stages, two gates, priorities, result vocabulary, what never changes.
+3. `production/README.md` — the production layer: what to make from a script, the input and output
+   contract, the first response to give back, and the two hard stops (a real asset is missing, or a
+   commercial fact is unverified).
+4. `production/IDENTITY.md` + `production/assets.json` — Maared and the recurring customers, the shop,
+   the logo, the colours, the fonts, the end card. **Open the image files themselves**, not only their
+   names; a prompt written from a file name produces a different person.
+5. `production/WORKFLOW.md`, then `production/episode.template.json` and `production/EXAMPLE.md` — the
+   stage-by-stage contract and one script worked from storyboard to shots.
+6. `production/PROMPTS.md`, `production/VOICE.md`, `production/LESSONS.md` — the prompts that are
+   already proven, the voice and dialect rules, and the mistakes that were already paid for.
+7. `data/checklist.json` + `docs/constants.md` + `docs/automated-gates.md`, then the run sheet of the
+   stage you are in (`python3 tools/qc.py run-sheet --stage N`). This is the check the delivery is
+   measured against, and the last word on every brand constant.
+
+`production/` tells you what to make and how to hand it off. It never restates, replaces or softens an
+item: where a production file and the current checklist disagree, the checklist wins.
+
 ## 1. The two hard rules
 
 1. **The Arabic item text is the only wording of an item.** `text` is the item, `detail` is how it is
@@ -27,14 +51,14 @@ Read this file top to bottom before you check anything. Then load the data.
 |---|---|---|---|---|
 | 1 | السكريبت | Script | 49 | Islam approves the hook, ending and cover stills (item ٩) before any credit is spent; every P0 in the stage is PASS or logged «مش مفحوص» with its reason |
 | 2 | التوليد والتصوير | Generation and filming | 72 | Clip gate: the automated items that sit in this stage are measured on each clip before the next clip is generated; a P0 FAIL stops generation |
-| 3 | الصوت | Voice | 17 | Loudness, peak, clipping, first sound and banned words are measured automatically; the full audio layer (N82) is closed by hand before subtitles are timed |
-| 4 | النص والجرافيك | Text and graphics | 39 | Text and pacing items are measured on the assembled reel; the rough cut does not go to export until its P0 items pass |
+| 3 | الصوت | Voice | 18 | Loudness, peak, clipping, first sound and banned words are measured automatically; the full audio layer (N82) is closed by hand before subtitles are timed |
+| 4 | النص والجرافيك | Text and graphics | 40 | Text and pacing items are measured on the assembled reel; the rough cut does not go to export until its P0 items pass |
 | 5 | التصدير | Export | 29 | Export gate: 11 automated items on the final file; a P0 FAIL means a new export, not an edit |
-| 6 | النشر | Publishing | 10 | Islam approves this exact version (item ٧٠) before any scheduling; any publish step with ban risk (٧٧) goes back to him |
+| 6 | النشر | Publishing | 11 | Islam approves this exact version (item ٧٠) before any scheduling; any publish step with ban risk (٧٧) goes back to him |
 
 Stage documents, each in the checklist's own order and numbering: `docs/stage-1-script.md` …
 `docs/stage-6-publish.md`. Sections inside a stage keep the page's order; `data/checklist.json` keeps
-that order in `seq` (1…229) and in each stage's `sections` list.
+that order in `seq` (1…232) and in each stage's `sections` list.
 
 ## 3. Priorities, and what each one blocks
 
@@ -96,7 +120,7 @@ One JSON line per item, appended as you go (`--out results.jsonl`):
 ```bash
 $ python3 tools/qc.py run-sheet --stage 5
 RUN SHEET · المرحلة ٥ من ٦ — التصدير
-29 بند · 15 آلي · جيل 29
+29 بند · 15 آلي · جيل 33
 
 ## التصدير النهائي (29)
 [ ] 58         P0 · آلي — ١٠٨٠‎×‎١٩٢٠، ٣٠ إطار، H.264، yuv420p، AAC — مقاس بـ ffprobe
@@ -153,3 +177,48 @@ from the page.
 - A missing reference: the item still gets a result; `docs/references.md` says where assets belong.
 - Data that fails `validate`: stop and report it; do not hand-edit the JSON to make it pass.
 - A conflict between this file and `data/checklist.json`: the data wins, because it is the page.
+
+## 11. The production layer (`production/`)
+
+The checklist measures a video. `production/` is how the video gets made from a script, and it is the
+part a general model needs most: identity, references, prompts, voice, an episode file, and a worked
+example.
+
+| File | What it settles |
+|---|---|
+| `production/README.md` | The entry, the input and output contract, and the first response to return |
+| `production/IDENTITY.md` | Maared, the recurring customers, the shop, the logo, colours and fonts, with the rules that keep them consistent |
+| `production/assets.json` | Every reference image and font with bytes, sha256 and dimensions, so a model can tell whether it has the real file |
+| `production/WORKFLOW.md` | Script → storyboard → shots → voice → edit → QC → publication, with the acceptance and the output of each stage |
+| `production/PROMPTS.md` | Ready prompts per shot type, with the negative list |
+| `production/VOICE.md` | Voice, dialect, pacing and the words that must not be said |
+| `production/LESSONS.md` | Mistakes already made, and the rule each one produced |
+| `production/episode.template.json` | The episode file: a model fills it before generating anything |
+| `production/episode.example.json` | A filled episode file, `PLAN_ONLY`, four shots, that passes `production/verify.py` |
+| `production/EXAMPLE.md` | The same script worked by hand: plan, storyboard, prompts, voice, edit, QC |
+| `production/verify.py` | Checks the assets exist and match `assets.json`, the links resolve, and the example validates. Python 3 standard library only |
+
+### What the production layer must never produce
+
+- **Generated Arabic text inside a shot.** Text in frame is set, not generated: the words come from the
+  approved script, and the model does not invent Arabic to fill a frame. Generated letterforms are a
+  defect, not a style.
+- **Unsupported claims.** A feature, a benefit or a comparison that the script and the approved material
+  do not carry is not added to make a shot work.
+- **Fabricated numbers or prices.** No price, discount, quantity or date that is not confirmed by Islam.
+  A number that cannot be confirmed is removed from the draft and held, not guessed.
+- **A phone number from memory.** The contact comes from `docs/constants.md` and `data/checklist.json`,
+  never from a model's recall.
+- **Any mention of an InstaPay fee.** No fee, no commission, no percentage on any transfer.
+- **«مجاني» or free** unless the thing is genuinely free; otherwise it is not said at all.
+- **Currency, exchange-rate or dollar talk.** Prices are said the way Makka Phone says them; no
+  conversion and no dollar framing.
+
+### Film examples currently in the repo
+
+The direction references are stills from **الوشوشة** and stills from **Epic**, the two films that were
+actually published. More film examples will be added after they are released; this repository says so
+on purpose, so a model does not treat the current set as the whole style.
+
+`الكارت مستني دوره` is **not** released. It is not in this repository and must not be used as a
+reference or an example until it has been published and reviewed.

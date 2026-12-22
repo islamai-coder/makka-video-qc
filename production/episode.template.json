@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "episode_id": "",
+  "revision": "v01",
+  "state": "PLAN_ONLY",
+  "script": {
+    "source": "",
+    "revision": "",
+    "service_ar": "",
+    "source_text_ar": "",
+    "proposed_fixes_ar": []
+  },
+  "checklist": {
+    "generation": null,
+    "content_sha256": null
+  },
+  "claims": [],
+  "cast": [],
+  "shots": [],
+  "gates": {
+    "stills_approval": null,
+    "final_approval": null,
+    "paid_generation_authorized": false,
+    "publish_authorized": false
+  },
+  "output": {
+    "duration_ms": null,
+    "aspect": "9:16",
+    "stage_results": {},
+    "files": []
+  },
+  "blockers": []
+}

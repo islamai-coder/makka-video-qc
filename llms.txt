@@ -3,13 +3,19 @@
 > The checklist is Arabic and its Arabic item text is the only wording. This file and AGENTS.md are
 > packaging, so a tool that does not read Arabic can still operate the checklist correctly.
 
-What this is: the Makka Phone video checklist — 229 items in 17 sections across 6 gated stages, with
+What this is: the Makka Phone video checklist — 232 items in 17 sections across 6 gated stages, with
 28 automated checks in a clip gate (17) and an export gate (11). Generated from the live page
-<https://files.instinct.com/ubjqwt45icd5>, generation 29 (2026-12-13). It is the checklist itself,
+<https://files.instinct.com/ubjqwt45icd5>, generation 33 (2026-12-13). It is the checklist itself,
 with the page's order, sections and item numbers preserved.
 
 Read first: `AGENTS.md` — the complete operating manual (stages and gates, priorities, result
 vocabulary, how to record a result, what may never change, a worked example).
+
+Then read, in order: `START_HERE.md`, this checklist's `AGENTS.md`, and `production/README.md` — the
+production layer that turns a script into a plan, storyboard, shots, voice, edit and a checked
+delivery. It carries the real references (`production/assets.json`, `production/IDENTITY.md`), the
+prompts, the voice rules, an episode template and a worked example. `python3 production/verify.py`
+checks that every reference file is present and matches its hash.
 
 Load the data:
 - `data/checklist.json` — items, stages, sections, gates, glossary, constants. Shape: `schema/checklist.schema.json`.
