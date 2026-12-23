@@ -35,7 +35,7 @@ CHANGELOG.md                  سجل النسخ: أول سطر آخر نسخة
 CONTRIBUTING.md               إزاي البند يتضاف وإزاي القايمة تتزامن
 CODE_STANDARDS.md             قواعد كتابة الكود في الريبو (ponytail): أقل كود كامل يشتغل، من غير تقليم الفاليديشن
 LICENSE                       الترخيص
-VERSION                       29.4.0
+VERSION                       29.4.1
 schema/checklist.schema.json  مخطط بيانات data/checklist.json
 data/checklist.json           البيانات الكاملة: ٢٣٢ بند + المراحل + الأقسام + البوابات + المصطلحات + الثوابت
 data/checklist.yaml           نفس البيانات بصيغة YAML لأي أداة

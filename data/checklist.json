@@ -6,7 +6,7 @@
     "source_url": "https://files.instinct.com/ubjqwt45icd5",
     "source_name": "Makka Phone video checklist (live page)",
     "source_access": "PRIVATE",
-    "content_sha256": "9542381be3a87d31b90bb4bc96b299e92c637c94bbc3b4c86ed36f9ae4c486be",
+    "content_sha256": "207af346b611991cab6867810fa7a9b168b6cb2fc8c0750ee63fce366cc9c1d3",
     "sync": {
       "contract": "The live page is the source of truth. The repository follows it: tools/sync.py reads the page, regenerates data/checklist.json, and rebuilds every generated file. Item text and detail are copied verbatim.",
       "command": "python3 tools/sync.py --from <page-export.json> && python3 tools/qc.py build",
@@ -3639,10 +3639,10 @@
       "gate": "clip",
       "gate_position": 1,
       "automated": true,
-      "text": "١٠٨٠‎×‎١٩٢٠، ٣٠ إطار، H.264، yuv420p، AAC — مقاس بـ ffprobe",
-      "detail": "أول بند في التصدير. البوابة كلها: ٥٨، N5، N6 (من قسم ٢ وبيتعاد على التصدير)، N13، ٦٥. البند نفسه: ffprobe على الملف للعرض والطول ومعدل الإطارات والكوديك وصيغة البكسل والصوت. أي اختلاف = FAIL قبل أي حكم تاني على الشغل.",
-      "fix_ar": "أعد التصدير بالإعدادات الصح: 1080×1920، 30 إطار، H.264، yuv420p، AAC",
-      "check_ar": "ffprobe على الملف: العرض والطول والمعدل والكوديك وصيغة البكسل"
+      "text": "١٠٨٠‎×‎١٩٢٠، معدل إطارات ثابت ومطابق للمصدر، H.264، yuv420p، AAC — مقاس بـ ffprobe",
+      "detail": "أول بند في التصدير. البوابة كلها: ٥٨، N5، N6 (من قسم ٢ وبيتعاد على التصدير)، N13، ٦٥. البند نفسه: ffprobe على الملف للعرض والطول ومعدل الإطارات والكوديك وصيغة البكسل والصوت. معدل الإطارات مش رقم واحد إجباري: المطلوب إنه يبقى ثابت في الفيلم كله ومطابق للمصدر اللي الفيلم اتولّد أو اتصوّر بيه (شغل مكة فون الحالي ٢٤، فالبند ما يطلبش ٣٠)، وممنوع خلط معدلين مختلفين (٢٤ و٣٠) في نفس الفيديو، والمعدل المستخدم بيتسجل في بيانات التصدير. أي اختلاف = FAIL قبل أي حكم تاني على الشغل.",
+      "fix_ar": "أعد التصدير بالإعدادات الصح: 1080×1920، معدل إطارات ثابت زي المصدر من غير خلط، H.264، yuv420p، AAC",
+      "check_ar": "ffprobe على الملف: العرض والطول، والمعدل ثابت ومطابق للمصدر، والكوديك وصيغة البكسل"
     },
     {
       "seq": 181,
